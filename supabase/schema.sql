@@ -9,7 +9,14 @@ create table if not exists public.commandes (
                        check (statut in ('en_attente', 'paye')),
   stripe_session_id  text unique,
   created_at         timestamptz not null default now(),
-  paid_at            timestamptz
+  paid_at            timestamptz,
+  -- Suivi de commande (visible par le client sur /suivi)
+  code_suivi         text unique
+                       default ('CMD-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))),
+  etape              text not null default 'recue',
+  etape_dates        jsonb not null default '{}'::jsonb,
+  etape_updated_at   timestamptz,
+  message_client     text
 );
 
 create index if not exists commandes_created_at_idx on public.commandes (created_at desc);

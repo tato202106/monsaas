@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { marquerPayee } from "@/lib/db";
+import { lireCommande } from "@/lib/commandes";
 import { APRES_PAIEMENT, SITE, formatPrix, getOffre } from "@/lib/offres";
 import { stripe } from "@/lib/stripe";
 
@@ -32,6 +33,9 @@ export default async function MerciPage({
     await marquerPayee(commandeId, session.id).catch(() => {});
   }
 
+  const commande = commandeId ? await lireCommande(commandeId).catch(() => null) : null;
+  const code = commande?.code_suivi;
+
   return (
     <main className="etape">
       <div className="etape__carte etape__carte--centre">
@@ -57,7 +61,12 @@ export default async function MerciPage({
           </>
         )}
 
-        <div className="recap recap--simple">
+        <div className="recap recap--simple recap--colonne">
+          {code && (
+            <p>
+              N° de commande : <strong className="code">{code}</strong>
+            </p>
+          )}
           <p>
             E-mail : <strong>{session.customer_details?.email ?? session.customer_email}</strong>
           </p>
@@ -65,10 +74,21 @@ export default async function MerciPage({
 
         {paye && <p>{APRES_PAIEMENT}</p>}
 
+        {code && (
+          <>
+            <p className="mention">
+              Notez votre numéro de commande : il vous permet de suivre l'avancement à tout moment.
+            </p>
+            <Link href={`/suivi?commande=${code}`} className="btn btn--primary btn--block">
+              Suivre ma commande
+            </Link>
+          </>
+        )}
+
         <p className="mention">
           Une question ? <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </p>
-        <Link href="/" className="btn btn--outline">Retour à l'accueil</Link>
+        <Link href="/" className="btn btn--ghost">Retour à l'accueil</Link>
       </div>
     </main>
   );

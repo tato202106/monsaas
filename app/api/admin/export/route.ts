@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { estAdmin } from "@/lib/auth";
 import { listerCommandes, lireFiltres } from "@/lib/commandes";
-import { STATUTS, getOffre } from "@/lib/offres";
+import { STATUTS, getEtape, getOffre } from "@/lib/offres";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,14 +21,17 @@ export async function GET(req: Request) {
   const commandes = await listerCommandes(lireFiltres(params));
 
   const lignes = [
-    ["Date", "E-mail", "Offre", "Prix (EUR)", "Statut", "Date de paiement", "ID commande"],
+    ["Date", "N° commande", "E-mail", "Offre", "Prix (EUR)", "Paiement", "Date de paiement", "Avancement", "Message au client", "ID interne"],
     ...commandes.map((c) => [
       new Date(c.created_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris" }),
+      c.code_suivi ?? "",
       c.email,
       getOffre(c.offre)?.nom ?? c.offre,
       (c.prix / 100).toFixed(2).replace(".", ","),
       STATUTS[c.statut],
       c.paid_at ? new Date(c.paid_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) : "",
+      c.statut === "paye" ? (getEtape(c.etape ?? "recue")?.nom ?? c.etape ?? "") : "",
+      c.message_client ?? "",
       c.id,
     ]),
   ];

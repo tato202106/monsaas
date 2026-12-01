@@ -57,14 +57,16 @@ export async function POST(req: Request) {
 
   // 1. Commande en attente (le prix vient du serveur, jamais du navigateur)
   let commandeId: string;
+  let codeSuivi: string | undefined;
   try {
     const { data, error } = await db()
       .from("commandes")
       .insert({ email, offre: offre.id, prix: paiement.montant, statut: "en_attente" })
-      .select("id")
+      .select("*") // inclut code_suivi si la migration du suivi a été faite
       .single();
     if (error || !data) throw new Error(error?.message ?? "insertion vide");
     commandeId = data.id;
+    codeSuivi = data.code_suivi ?? undefined;
   } catch (err) {
     return echec(err instanceof ErreurConfig ? "CONFIG_BDD" : "BDD", err, 500);
   }
@@ -77,7 +79,10 @@ export async function POST(req: Request) {
       customer_email: email,
       client_reference_id: commandeId,
       metadata: { commande_id: commandeId, offre: offre.id },
-      payment_intent_data: { metadata: { commande_id: commandeId, offre: offre.id } },
+      payment_intent_data: {
+        metadata: { commande_id: commandeId, offre: offre.id, ...(codeSuivi ? { code_suivi: codeSuivi } : {}) },
+        description: `${codeSuivi ? `Commande ${codeSuivi} — ` : ""}Offre ${offre.nom}`,
+      },
       line_items: [paiement.ligne],
       locale: "fr",
       success_url: `${base}/merci?session_id={CHECKOUT_SESSION_ID}`,

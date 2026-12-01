@@ -6,7 +6,9 @@ Next.js 16 (App Router) · Supabase (Postgres) · Stripe Checkout · déploiemen
 Landing (/)  →  E-mail (/commande?offre=pro)  →  Stripe Checkout  →  Merci (/merci)
                      │                                  │
                      └─ commande « en attente » en BDD   └─ webhook → statut « payé »
-Admin : /admin (mot de passe)  — tableau, filtres, total encaissé, export CSV
+Admin : /admin (mot de passe)  — tableau, filtres, total encaissé, export CSV,
+        /admin/commandes/[id] — avancement + message au client, /admin/configuration
+Client : /suivi — suivi de commande (n° de commande + e-mail)
 ```
 
 Le client **paie d'abord**, puis vous lui livrez son site par e-mail. Une commande
@@ -37,6 +39,8 @@ un client ne peut pas les modifier.
 
 1. Créez un projet sur [supabase.com](https://supabase.com) (région Europe conseillée).
 2. **SQL Editor → New query** : collez le contenu de `supabase/schema.sql` puis **Run**.
+   Si vous aviez déjà créé la table avant l'ajout du suivi de commande, exécutez aussi
+   `supabase/migration-002-suivi.sql` (sans danger si exécuté plusieurs fois).
    La table `commandes` est créée avec la sécurité RLS activée : personne ne peut la lire
    avec la clé publique, seul votre serveur y accède.
 3. **Project Settings → API** (ou **API Keys**), notez :
@@ -129,8 +133,18 @@ Ouvrez http://localhost:3000 (et lancez `stripe listen` en parallèle).
 3. Déployez, puis créez le webhook Stripe de production avec l'URL Vercel (ou votre domaine)
    et mettez à jour `STRIPE_WEBHOOK_SECRET` + `NEXT_PUBLIC_SITE_URL`, puis redéployez.
 
+## Suivi de commande
+
+- Après le paiement, la page de remerciement affiche le **numéro de commande** (`CMD-XXXXXXXX`)
+  et un bouton « Suivre ma commande ».
+- Le client peut aussi cliquer sur l'onglet **« Suivre ma commande »** du site et saisir son numéro et son e-mail.
+- Étapes : Commande reçue → En traitement → En cours de réalisation → Livrée.
+  Libellés modifiables dans `ETAPES` (`lib/offres.ts`).
+- Dans `/admin`, cliquez sur **Gérer** sur une commande pour changer l'étape et écrire un message
+  au client. Le client le voit immédiatement. La page affiche aussi le lien de suivi à lui envoyer.
+
 ## Espace admin
 
 `/admin` → mot de passe `ADMIN_PASSWORD`. Session de 12 h (cookie sécurisé, signé).
-Tableau des commandes, filtres par statut et par offre, total encaissé, export CSV
+Tableau des commandes, filtres par statut, par offre et par avancement, total encaissé, export CSV
 (séparateur `;`, s'ouvre directement dans Excel).

@@ -7,7 +7,10 @@ export default function LandingPage() {
       <header className="nav">
         <div className="container nav__inner">
           <span className="logo">{SITE.nom}</span>
-          <a href="#offres" className="nav__link">Nos offres</a>
+          <nav className="nav__liens">
+            <a href="#offres" className="nav__link">Nos offres</a>
+            <Link href="/suivi" className="nav__link nav__link--suivi">Suivre ma commande</Link>
+          </nav>
         </div>
       </header>
 
@@ -99,7 +102,8 @@ export default function LandingPage() {
 
       <footer className="footer">
         <div className="container">
-          © {new Date().getFullYear()} {SITE.nom} · <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+          © {new Date().getFullYear()} {SITE.nom} · <Link href="/suivi">Suivre ma commande</Link> ·{" "}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </div>
       </footer>
     </>

@@ -56,6 +56,14 @@ export async function verifierConfiguration(origine: string): Promise<Verificati
         res.push({ nom: "Connexion à la base de données", etat: "erreur", detail });
       } else {
         res.push({ nom: "Connexion à la base de données", etat: "ok", detail: "Table « commandes » accessible." });
+        const suivi = await db()
+          .from("commandes")
+          .select("code_suivi, etape, etape_dates, etape_updated_at, message_client", { head: true, count: "exact" });
+        res.push(
+          suivi.error
+            ? { nom: "Suivi de commande", etat: "erreur", detail: "Colonnes du suivi absentes : exécutez supabase/migration-002-suivi.sql dans SQL Editor." }
+            : { nom: "Suivi de commande", etat: "ok", detail: "Colonnes du suivi présentes." },
+        );
       }
     } catch (err) {
       res.push({ nom: "Connexion à la base de données", etat: "erreur", detail: `Impossible de joindre Supabase : ${message(err)}` });

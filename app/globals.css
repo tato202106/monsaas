@@ -194,7 +194,7 @@ img { max-width: 100%; }
 .admin__entete h1 { margin: 0; font-size: 28px; }
 .admin__resume { color: var(--texte-doux); font-size: 14px; }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .stat { background: #fff; border: 1px solid var(--bordure); border-radius: 12px; padding: 18px 20px; }
 .stat__label { font-size: 13px; color: var(--texte-doux); margin: 0 0 4px; }
 .stat__valeur { font-size: 26px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
@@ -255,3 +255,71 @@ img { max-width: 100%; }
 .verif__detail { margin: 2px 0 0; color: var(--texte-doux); font-size: 14px; word-break: break-word; }
 .admin__liens { display: flex; gap: 8px; align-items: center; }
 .admin__erreur { background: #fee2e2; color: var(--erreur); border-radius: 12px; padding: 16px 20px; }
+
+/* ---------- Suivi de commande ---------- */
+.nav__liens { display: flex; align-items: center; gap: 20px; }
+.nav__link--suivi { padding: 7px 14px; border: 1px solid var(--bordure); border-radius: 999px; }
+.nav__link--suivi:hover { border-color: var(--texte); }
+.recap--colonne { flex-direction: column; gap: 6px; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+.code--bloc { display: block; background: var(--bg-alt); border: 1px solid var(--bordure); border-radius: 8px; padding: 10px 12px; font-size: 13px; word-break: break-all; user-select: all; }
+.etape__carte h1 + .lead { margin-top: -4px; }
+.etape__carte .btn--block + .btn--block, .etape__carte .btn--block + .btn--ghost { margin-top: 10px; }
+
+.avancement { margin: 20px 0; }
+.frise { list-style: none; margin: 0; padding: 0; }
+.frise__etape { position: relative; display: flex; gap: 14px; padding-bottom: 22px; }
+.frise__etape:last-child { padding-bottom: 0; }
+.frise__etape:not(:last-child)::after {
+  content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--bordure);
+}
+.frise__etape--fait:not(:last-child)::after { background: var(--accent); }
+.frise__point {
+  flex: none; position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: 14px;
+  background: #fff; border: 2px solid var(--bordure); color: var(--texte-doux);
+}
+.frise__etape--fait .frise__point { background: var(--accent); border-color: var(--accent); color: #fff; }
+.frise__etape--actuel .frise__point { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-clair); }
+.frise__nom { margin: 4px 0 0; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.frise__etape--a-venir .frise__nom { color: var(--texte-doux); font-weight: 500; }
+.frise__badge { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-clair); padding: 2px 8px; border-radius: 999px; }
+.frise__desc { margin: 2px 0 0; color: var(--texte-doux); font-size: 14px; }
+.frise__date { margin: 2px 0 0; color: var(--texte-doux); font-size: 12px; }
+.message-client { margin-top: 22px; background: var(--accent-clair); border-radius: 12px; padding: 14px 16px; }
+.message-client__titre { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--accent-fonce); }
+.message-client__texte { margin: 0; white-space: pre-line; }
+
+/* ---------- Admin : détail commande ---------- */
+.btn--petit { padding: 6px 12px; font-size: 13px; }
+.texte-doux { color: var(--texte-doux); }
+.tableau td.actions { text-align: right; }
+.etape--recue { background: #e0f2fe; color: #0369a1; }
+.etape--en_traitement { background: var(--attente-clair); color: var(--attente); }
+.etape--en_realisation { background: var(--accent-clair); color: var(--accent-fonce); }
+.etape--livree { background: var(--ok-clair); color: var(--ok); }
+.panneau { background: #fff; border: 1px solid var(--bordure); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+.panneau h2 { font-size: 18px; margin-bottom: 14px; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 0; }
+.details dt { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--texte-doux); }
+.details dd { margin: 2px 0 0; word-break: break-word; }
+.details__large { grid-column: 1 / -1; }
+.choix-etapes { border: 0; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.choix-etapes legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.choix-etape { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--bordure); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.choix-etape:has(input:checked) { border-color: var(--accent); background: var(--accent-clair); }
+.choix-etape input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.choix-etape span { display: grid; gap: 2px; font-weight: 400; }
+.choix-etape small { color: var(--texte-doux); font-size: 13px; }
+.form textarea { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--bordure); border-radius: 10px; width: 100%; resize: vertical; }
+.form__ok { color: var(--ok); background: var(--ok-clair); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 0; }
+
+@media (max-width: 720px) {
+  .nav__liens { gap: 12px; }
+  .nav__liens > a:first-child { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .details { grid-template-columns: 1fr; }
+  .panneau { padding: 18px 16px; }
+  .tableau td.actions { justify-content: flex-end; }
+  .tableau td.actions::before { content: none; }
+}

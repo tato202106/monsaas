@@ -104,6 +104,39 @@ export function formatPrix(centimes: number): string {
   }).format(centimes / 100);
 }
 
+/**
+ * Étapes de suivi visibles par le client sur /suivi (après le paiement).
+ * Vous pouvez renommer les libellés et descriptions librement.
+ */
+export const ETAPES = [
+  {
+    id: "recue",
+    nom: "Commande reçue",
+    description: "Votre paiement est confirmé et votre commande est enregistrée.",
+  },
+  {
+    id: "en_traitement",
+    nom: "En traitement",
+    description: "Nous étudions votre demande et préparons votre projet.",
+  },
+  {
+    id: "en_realisation",
+    nom: "En cours de réalisation",
+    description: "Votre site est en cours de création.",
+  },
+  {
+    id: "livree",
+    nom: "Livrée",
+    description: "Votre site vous a été envoyé par e-mail.",
+  },
+] as const;
+
+export type EtapeId = (typeof ETAPES)[number]["id"];
+
+export function getEtape(id: string | null | undefined) {
+  return ETAPES.find((e) => e.id === id);
+}
+
 export const STATUTS = {
   en_attente: "En attente de paiement",
   paye: "Payé",

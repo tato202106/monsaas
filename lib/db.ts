@@ -12,6 +12,12 @@ export type Commande = {
   stripe_session_id: string | null;
   created_at: string;
   paid_at: string | null;
+  // Colonnes du suivi (supabase/migration-002-suivi.sql) — absentes si la migration n'est pas faite
+  code_suivi?: string | null;
+  etape?: string | null;
+  etape_dates?: Record<string, string> | null;
+  etape_updated_at?: string | null;
+  message_client?: string | null;
 };
 
 let client: SupabaseClient | null = null;

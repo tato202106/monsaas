@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { estAdmin } from "@/lib/auth";
 import { listerCommandes, lireFiltres } from "@/lib/commandes";
-import { OFFRES, STATUTS, formatPrix, getOffre } from "@/lib/offres";
+import { ETAPES, OFFRES, STATUTS, formatPrix, getEtape, getOffre } from "@/lib/offres";
 import { deconnexion } from "./actions";
 
 export const metadata = { title: "Commandes — Admin", robots: { index: false } };
@@ -17,7 +17,7 @@ const dateFr = new Intl.DateTimeFormat("fr-FR", {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ statut?: string; offre?: string }>;
+  searchParams: Promise<{ statut?: string; offre?: string; etape?: string }>;
 }) {
   if (!(await estAdmin())) redirect("/admin/login");
 
@@ -46,11 +46,13 @@ export default async function AdminPage({
   const encaisseFiltre = commandes.filter((c) => c.statut === "paye").reduce((s, c) => s + c.prix, 0);
   const nbPayees = toutes.filter((c) => c.statut === "paye").length;
   const nbAttente = toutes.length - nbPayees;
-  const filtreActif = Boolean(filtres.statut || filtres.offre);
+  const filtreActif = Boolean(filtres.statut || filtres.offre || filtres.etape);
+  const aTraiter = toutes.filter((c) => c.statut === "paye" && (c.etape ?? "recue") !== "livree").length;
 
   const qs = new URLSearchParams();
   if (filtres.statut) qs.set("statut", filtres.statut);
   if (filtres.offre) qs.set("offre", filtres.offre);
+  if (filtres.etape) qs.set("etape", filtres.etape);
 
   return (
     <main className="admin">
@@ -73,6 +75,10 @@ export default async function AdminPage({
           <div className="stat">
             <p className="stat__label">Commandes payées</p>
             <p className="stat__valeur">{nbPayees}</p>
+          </div>
+          <div className="stat">
+            <p className="stat__label">À traiter (payées, non livrées)</p>
+            <p className="stat__valeur">{aTraiter}</p>
           </div>
           <div className="stat">
             <p className="stat__label">En attente de paiement</p>
@@ -99,6 +105,15 @@ export default async function AdminPage({
               ))}
             </select>
           </label>
+          <label>
+            Avancement
+            <select name="etape" defaultValue={filtres.etape ?? ""}>
+              <option value="">Tous</option>
+              {ETAPES.map((e) => (
+                <option key={e.id} value={e.id}>{e.nom}</option>
+              ))}
+            </select>
+          </label>
           <button className="btn btn--primary" type="submit">Filtrer</button>
           {filtreActif && <Link href="/admin" className="btn btn--ghost">Réinitialiser</Link>}
           <a className="btn btn--outline filtres__export" href={`/api/admin/export?${qs}`}>
@@ -121,13 +136,15 @@ export default async function AdminPage({
                 <th>E-mail</th>
                 <th>Offre</th>
                 <th className="num">Prix</th>
-                <th>Statut</th>
+                <th>Paiement</th>
+                <th>Avancement</th>
+                <th aria-label="Actions"></th>
               </tr>
             </thead>
             <tbody>
               {commandes.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="vide">Aucune commande pour le moment.</td>
+                  <td colSpan={7} className="vide">Aucune commande pour le moment.</td>
                 </tr>
               )}
               {commandes.map((c) => (
@@ -138,8 +155,22 @@ export default async function AdminPage({
                   </td>
                   <td data-label="Offre">{getOffre(c.offre)?.nom ?? c.offre}</td>
                   <td data-label="Prix" className="num">{formatPrix(c.prix)}</td>
-                  <td data-label="Statut">
+                  <td data-label="Paiement">
                     <span className={`statut statut--${c.statut}`}>{STATUTS[c.statut]}</span>
+                  </td>
+                  <td data-label="Avancement">
+                    {c.statut === "paye" ? (
+                      <span className={`statut etape--${c.etape ?? "recue"}`}>
+                        {getEtape(c.etape ?? "recue")?.nom ?? c.etape}
+                      </span>
+                    ) : (
+                      <span className="texte-doux">—</span>
+                    )}
+                  </td>
+                  <td className="actions">
+                    <Link href={`/admin/commandes/${c.id}`} className="btn btn--outline btn--petit">
+                      Gérer
+                    </Link>
                   </td>
                 </tr>
               ))}
