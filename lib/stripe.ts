@@ -1,6 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
-import { env } from "./env";
+import { env, envOptionnelle } from "./env";
 import type { Offre, OffreId } from "./offres";
 
 let client: Stripe | null = null;
@@ -30,7 +30,7 @@ export type LignePaiement = {
  */
 export async function lignePaiement(offre: Offre, nomProduit: string): Promise<LignePaiement> {
   const nomVariable = VARIABLES_PRIX[offre.id];
-  const id = process.env[nomVariable]?.trim();
+  const id = envOptionnelle(nomVariable);
 
   if (!id) {
     return {

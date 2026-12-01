@@ -1,11 +1,27 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { emailValide } from "@/lib/email";
-import { siteUrl } from "@/lib/env";
+import { ErreurConfig, siteUrl } from "@/lib/env";
 import { getOffre, SITE } from "@/lib/offres";
 import { lignePaiement, stripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
+
+/**
+ * Codes d'erreur affichés au client (sans détail sensible) pour faciliter le dépannage.
+ * Le détail complet est dans les logs Vercel et sur /admin/configuration.
+ */
+function echec(code: string, err: unknown, status = 502) {
+  const variable = err instanceof ErreurConfig ? ` ${err.variable}` : "";
+  console.error(`[commande] ${code}${variable} :`, err);
+  return NextResponse.json(
+    {
+      erreur: `Le paiement est momentanément indisponible. Réessayez dans un instant. (code : ${code})`,
+      code,
+    },
+    { status },
+  );
+}
 
 /**
  * Étape 2 → 3 :
@@ -36,51 +52,42 @@ export async function POST(req: Request) {
   try {
     paiement = await lignePaiement(offre, `Offre ${offre.nom} — ${SITE.produit}`);
   } catch (err) {
-    console.error("Tarif Stripe :", err);
-    return NextResponse.json(
-      { erreur: "Le paiement est momentanément indisponible. Réessayez dans un instant." },
-      { status: 502 },
-    );
+    return echec(err instanceof ErreurConfig ? "CONFIG_STRIPE" : "STRIPE_TARIF", err);
   }
 
   // 1. Commande en attente (le prix vient du serveur, jamais du navigateur)
-  const { data: commande, error } = await db()
-    .from("commandes")
-    .insert({ email, offre: offre.id, prix: paiement.montant, statut: "en_attente" })
-    .select("id")
-    .single();
-
-  if (error || !commande) {
-    console.error("Insertion commande :", error);
-    return NextResponse.json(
-      { erreur: "Impossible d'enregistrer la commande. Réessayez dans un instant." },
-      { status: 500 },
-    );
+  let commandeId: string;
+  try {
+    const { data, error } = await db()
+      .from("commandes")
+      .insert({ email, offre: offre.id, prix: paiement.montant, statut: "en_attente" })
+      .select("id")
+      .single();
+    if (error || !data) throw new Error(error?.message ?? "insertion vide");
+    commandeId = data.id;
+  } catch (err) {
+    return echec(err instanceof ErreurConfig ? "CONFIG_BDD" : "BDD", err, 500);
   }
 
   // 2. Session Stripe Checkout
   try {
-    const base = siteUrl();
+    const base = siteUrl(req);
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
       customer_email: email,
-      client_reference_id: commande.id,
-      metadata: { commande_id: commande.id, offre: offre.id },
-      payment_intent_data: { metadata: { commande_id: commande.id, offre: offre.id } },
+      client_reference_id: commandeId,
+      metadata: { commande_id: commandeId, offre: offre.id },
+      payment_intent_data: { metadata: { commande_id: commandeId, offre: offre.id } },
       line_items: [paiement.ligne],
       locale: "fr",
       success_url: `${base}/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/commande?offre=${offre.id}&annule=1`,
     });
 
-    await db().from("commandes").update({ stripe_session_id: session.id }).eq("id", commande.id);
+    await db().from("commandes").update({ stripe_session_id: session.id }).eq("id", commandeId);
 
     return NextResponse.json({ url: session.url });
   } catch (err) {
-    console.error("Stripe Checkout :", err);
-    return NextResponse.json(
-      { erreur: "Le paiement est momentanément indisponible. Réessayez dans un instant." },
-      { status: 502 },
-    );
+    return echec(err instanceof ErreurConfig ? "CONFIG_STRIPE" : "STRIPE_PAIEMENT", err);
   }
 }

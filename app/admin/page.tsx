@@ -22,10 +22,25 @@ export default async function AdminPage({
   if (!(await estAdmin())) redirect("/admin/login");
 
   const filtres = lireFiltres(await searchParams);
-  const [commandes, toutes] = await Promise.all([
-    listerCommandes(filtres),
-    listerCommandes({}),
-  ]);
+  let commandes, toutes;
+  try {
+    [commandes, toutes] = await Promise.all([listerCommandes(filtres), listerCommandes({})]);
+  } catch (err) {
+    console.error("[admin] lecture des commandes :", err);
+    return (
+      <main className="admin">
+        <div className="container container--narrow">
+          <h1>Commandes</h1>
+          <p className="admin__erreur">
+            Impossible de lire les commandes : la base de données ne répond pas ou est mal configurée.
+          </p>
+          <Link href="/admin/configuration" className="btn btn--primary">
+            Vérifier la configuration
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   const totalEncaisse = toutes.filter((c) => c.statut === "paye").reduce((s, c) => s + c.prix, 0);
   const encaisseFiltre = commandes.filter((c) => c.statut === "paye").reduce((s, c) => s + c.prix, 0);
@@ -42,9 +57,12 @@ export default async function AdminPage({
       <div className="container">
         <header className="admin__entete">
           <h1>Commandes</h1>
-          <form action={deconnexion}>
-            <button className="btn btn--ghost" type="submit">Se déconnecter</button>
-          </form>
+          <div className="admin__liens">
+            <Link href="/admin/configuration" className="btn btn--ghost">Configuration</Link>
+            <form action={deconnexion}>
+              <button className="btn btn--ghost" type="submit">Se déconnecter</button>
+            </form>
+          </div>
         </header>
 
         <section className="stats">

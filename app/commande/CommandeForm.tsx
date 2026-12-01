@@ -25,10 +25,16 @@ export default function CommandeForm({ offreId }: { offreId: OffreId }) {
         body: JSON.stringify({ email: valeur, offre: offreId }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.url) throw new Error(data.erreur || "Une erreur est survenue.");
+      if (!res.ok || !data.url) {
+        throw new Error(data.erreur || `Une erreur est survenue (code HTTP ${res.status}).`);
+      }
       window.location.href = data.url; // → Stripe Checkout
     } catch (err) {
-      setErreur(err instanceof Error ? err.message : "Une erreur est survenue.");
+      setErreur(
+        err instanceof Error && err.message !== "Failed to fetch"
+          ? err.message
+          : "Connexion impossible. Vérifiez votre connexion internet et réessayez.",
+      );
       setEnvoi(false);
     }
   }
