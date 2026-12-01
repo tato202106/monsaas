@@ -54,8 +54,16 @@ Vous pouvez aussi consulter les commandes dans **Table Editor → commandes**.
    (La clé publiable n'est pas nécessaire : on utilise Stripe Checkout hébergé.)
 
 ### Produits
-Rien à créer : le montant et le nom de l'offre sont envoyés à Stripe à chaque paiement
-depuis `lib/offres.ts`. Pour changer un prix, modifiez seulement ce fichier.
+Deux possibilités :
+- **Utiliser vos produits Stripe** (recommandé si vous les avez créés). Dans **Catalogue de
+  produits**, créez un produit par offre avec un tarif **Ponctuel** en EUR. Copiez ensuite
+  l'ID du tarif (`price_…`) dans `STRIPE_PRICE_ESSENTIEL`, `STRIPE_PRICE_PRO` et
+  `STRIPE_PRICE_PREMIUM`. Le montant payé et enregistré est alors celui de Stripe :
+  gardez le même prix dans `lib/offres.ts`, car c'est celui affiché sur le site.
+- **Ne rien créer** : laissez ces variables vides. Le nom et le prix sont alors envoyés
+  depuis `lib/offres.ts`.
+
+⚠️ Les ID sont différents en mode Test et en mode Live.
 
 ### Webhook (indispensable pour passer les commandes à « payé »)
 **En production :**
@@ -94,6 +102,9 @@ Copiez `.env.example` en `.env.local` et remplissez-le :
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` en local, `https://votre-domaine.fr` en production |
 | `STRIPE_SECRET_KEY` | `sk_test_…` puis `sk_live_…` |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` |
+| `STRIPE_PRICE_ESSENTIEL` | ID du tarif Stripe de l'offre Essentiel (`price_…`) — facultatif |
+| `STRIPE_PRICE_PRO` | ID du tarif Stripe de l'offre Pro (`price_…`) — facultatif |
+| `STRIPE_PRICE_PREMIUM` | ID du tarif Stripe de l'offre Premium (`price_…`) — facultatif |
 | `SUPABASE_URL` | URL du projet Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé service_role |
 | `ADMIN_PASSWORD` | mot de passe de `/admin` (long et unique) |

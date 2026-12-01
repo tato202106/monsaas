@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { emailValide } from "@/lib/email";
 import { siteUrl } from "@/lib/env";
 import { getOffre, SITE } from "@/lib/offres";
-import { stripe } from "@/lib/stripe";
+import { lignePaiement, stripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 
@@ -31,10 +31,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ erreur: "Offre inconnue." }, { status: 400 });
   }
 
+  // Tarif : produit Stripe (STRIPE_PRICE_…) ou montant de lib/offres.ts
+  let paiement;
+  try {
+    paiement = await lignePaiement(offre, `Offre ${offre.nom} — ${SITE.produit}`);
+  } catch (err) {
+    console.error("Tarif Stripe :", err);
+    return NextResponse.json(
+      { erreur: "Le paiement est momentanément indisponible. Réessayez dans un instant." },
+      { status: 502 },
+    );
+  }
+
   // 1. Commande en attente (le prix vient du serveur, jamais du navigateur)
   const { data: commande, error } = await db()
     .from("commandes")
-    .insert({ email, offre: offre.id, prix: offre.prix, statut: "en_attente" })
+    .insert({ email, offre: offre.id, prix: paiement.montant, statut: "en_attente" })
     .select("id")
     .single();
 
@@ -55,21 +67,7 @@ export async function POST(req: Request) {
       client_reference_id: commande.id,
       metadata: { commande_id: commande.id, offre: offre.id },
       payment_intent_data: { metadata: { commande_id: commande.id, offre: offre.id } },
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: "eur",
-            unit_amount: offre.prix,
-            product_data: {
-              name: `Offre ${offre.nom} — ${SITE.produit}`,
-              description: [offre.inclutPrecedente, ...offre.fonctionnalites]
-                .filter(Boolean)
-                .join(" · "),
-            },
-          },
-        },
-      ],
+      line_items: [paiement.ligne],
       locale: "fr",
       success_url: `${base}/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/commande?offre=${offre.id}&annule=1`,
