@@ -11,3 +11,8 @@ alter table public.commandes
   add column if not exists message_client text;
 
 create unique index if not exists commandes_code_suivi_idx on public.commandes (code_suivi);
+
+-- Droits d'accès pour la clé secrète (service_role).
+-- Les projets Supabase récents ne les donnent plus automatiquement aux nouvelles tables.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.commandes to service_role;

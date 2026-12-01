@@ -32,8 +32,14 @@ export function typeCleSupabase(cle: string): "secret" | "service_role" | "publi
 
 export type DiagnosticBdd = { code: string; conseil: string };
 
+export const SQL_DROITS =
+  "grant usage on schema public to service_role; grant select, insert, update, delete on table public.commandes to service_role;";
+
 /** Traduit une erreur Supabase en code court + conseil en français. */
-export function diagnostiquerErreurBdd(err: unknown): DiagnosticBdd {
+export function diagnostiquerErreurBdd(
+  err: unknown,
+  typeCle: ReturnType<typeof typeCleSupabase> = "inconnue",
+): DiagnosticBdd {
   const texte =
     err && typeof err === "object"
       ? [
@@ -58,6 +64,14 @@ export function diagnostiquerErreurBdd(err: unknown): DiagnosticBdd {
     return { code: "BDD_COLONNES", conseil: "Il manque des colonnes : exécutez à nouveau le script SQL complet dans SQL Editor." };
   }
   if (/42501|row-level security|permission denied/i.test(texte)) {
+    // Avec la clé secrète, « permission denied » = droits SQL manquants sur la table
+    // (les projets Supabase récents ne les donnent plus automatiquement).
+    if (typeCle === "secret" || typeCle === "service_role") {
+      return {
+        code: "BDD_DROITS",
+        conseil: `La clé secrète est bonne, mais la table n'a pas les droits d'accès. Exécutez dans Supabase → SQL Editor : ${SQL_DROITS}`,
+      };
+    }
     return {
       code: "BDD_CLE_PUBLIQUE",
       conseil:

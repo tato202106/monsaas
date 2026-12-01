@@ -25,3 +25,8 @@ create index if not exists commandes_statut_idx     on public.commandes (statut)
 -- Sécurité : RLS activée sans aucune politique = personne ne peut lire/écrire
 -- avec la clé publique (anon). Seul le serveur, avec la clé service_role, y accède.
 alter table public.commandes enable row level security;
+
+-- Droits d'accès pour la clé secrète (service_role).
+-- Les projets Supabase récents ne les donnent plus automatiquement aux nouvelles tables.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.commandes to service_role;

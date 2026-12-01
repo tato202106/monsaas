@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { emailValide } from "@/lib/email";
-import { ErreurConfig, siteUrl } from "@/lib/env";
+import { ErreurConfig, envOptionnelle, siteUrl } from "@/lib/env";
 import { getOffre, SITE } from "@/lib/offres";
 import { lignePaiement, stripe } from "@/lib/stripe";
-import { diagnostiquerErreurBdd } from "@/lib/supabase-config";
+import { diagnostiquerErreurBdd, typeCleSupabase } from "@/lib/supabase-config";
 
 export const runtime = "nodejs";
 
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
     codeSuivi = data.code_suivi ?? undefined;
   } catch (err) {
     if (err instanceof ErreurConfig) return echec("CONFIG_BDD", err, 500);
-    const diag = diagnostiquerErreurBdd(err);
+    const diag = diagnostiquerErreurBdd(err, typeCleSupabase(envOptionnelle("SUPABASE_SERVICE_ROLE_KEY") ?? ""));
     console.error(`[commande] ${diag.code} : ${diag.conseil}`);
     return echec(diag.code, err, 500);
   }

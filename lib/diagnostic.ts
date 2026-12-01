@@ -58,7 +58,7 @@ export async function verifierConfiguration(origine: string): Promise<Verificati
     try {
       const { error } = await db().from("commandes").select("id", { head: true, count: "exact" });
       if (error) {
-        const diag = diagnostiquerErreurBdd(error);
+        const diag = diagnostiquerErreurBdd(error, typeCleSupabase(cle));
         res.push({ nom: "Connexion à la base de données", etat: "erreur", detail: `${diag.conseil} (code : ${diag.code})` });
       } else {
         res.push({ nom: "Connexion à la base de données", etat: "ok", detail: "Table « commandes » accessible." });
@@ -67,7 +67,7 @@ export async function verifierConfiguration(origine: string): Promise<Verificati
           .select("code_suivi, etape, etape_dates, etape_updated_at, message_client", { head: true, count: "exact" });
         res.push(
           suivi.error
-            ? { nom: "Suivi de commande", etat: "erreur", detail: "Colonnes du suivi absentes : exécutez supabase/migration-002-suivi.sql dans SQL Editor." }
+            ? { nom: "Suivi de commande", etat: "erreur", detail: `${diagnostiquerErreurBdd(suivi.error, typeCleSupabase(cle)).conseil}` }
             : { nom: "Suivi de commande", etat: "ok", detail: "Colonnes du suivi présentes." },
         );
       }
