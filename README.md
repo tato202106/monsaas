@@ -1,0 +1,125 @@
+# Tunnel de vente en 3 étapes
+
+Next.js 16 (App Router) · Supabase (Postgres) · Stripe Checkout · déploiement Vercel.
+
+```
+Landing (/)  →  E-mail (/commande?offre=pro)  →  Stripe Checkout  →  Merci (/merci)
+                     │                                  │
+                     └─ commande « en attente » en BDD   └─ webhook → statut « payé »
+Admin : /admin (mot de passe)  — tableau, filtres, total encaissé, export CSV
+```
+
+Le client **paie d'abord**, puis vous lui livrez son site par e-mail. Une commande
+abandonnée reste « en attente de paiement » : son e-mail est visible dans `/admin` pour le relancer.
+
+## Personnaliser l'offre
+
+Tout le contenu est dans **`lib/offres.ts`** : nom, titre, accroche, les 3 offres
+(prix en centimes, fonctionnalités, badge « La plus populaire »), la FAQ, la garantie
+et le message de la page de remerciement. Les prix ne sont lus que côté serveur :
+un client ne peut pas les modifier.
+
+## Fichiers clés
+
+| Fichier | Rôle |
+|---|---|
+| `app/page.tsx` | Landing page (hero, offres, FAQ, garantie) |
+| `app/commande/` | Étape 2 : récap de l'offre + champ e-mail |
+| `app/api/commande/route.ts` | Enregistre la commande puis crée la session Stripe |
+| `app/api/webhooks/stripe/route.ts` | Passe la commande à « payé » |
+| `app/merci/page.tsx` | Page de remerciement |
+| `app/admin/` + `app/api/admin/export` | Espace admin et export CSV |
+| `supabase/schema.sql` | Table `commandes` |
+
+---
+
+## 1. Configurer la base de données (Supabase)
+
+1. Créez un projet sur [supabase.com](https://supabase.com) (région Europe conseillée).
+2. **SQL Editor → New query** : collez le contenu de `supabase/schema.sql` puis **Run**.
+   La table `commandes` est créée avec la sécurité RLS activée : personne ne peut la lire
+   avec la clé publique, seul votre serveur y accède.
+3. **Project Settings → API** (ou **API Keys**), notez :
+   - l'URL du projet → `SUPABASE_URL`
+   - la clé **service_role** (ou **secret**) → `SUPABASE_SERVICE_ROLE_KEY`
+     ⚠️ Cette clé donne tous les droits : uniquement dans les variables d'environnement, jamais dans le code.
+
+Vous pouvez aussi consulter les commandes dans **Table Editor → commandes**.
+
+## 2. Configurer Stripe
+
+### Clés
+1. Créez un compte sur [stripe.com](https://stripe.com) et restez en **mode Test** pour commencer.
+2. **Développeurs → Clés API** : copiez la **clé secrète** (`sk_test_…`) → `STRIPE_SECRET_KEY`.
+   (La clé publiable n'est pas nécessaire : on utilise Stripe Checkout hébergé.)
+
+### Produits
+Rien à créer : le montant et le nom de l'offre sont envoyés à Stripe à chaque paiement
+depuis `lib/offres.ts`. Pour changer un prix, modifiez seulement ce fichier.
+
+### Webhook (indispensable pour passer les commandes à « payé »)
+**En production :**
+1. **Développeurs → Webhooks → Ajouter une destination / un endpoint**.
+2. URL : `https://VOTRE-DOMAINE/api/webhooks/stripe`
+3. Événements : `checkout.session.completed` et `checkout.session.async_payment_succeeded`.
+4. Copiez le **secret de signature** (`whsec_…`) → `STRIPE_WEBHOOK_SECRET`.
+
+**En local**, avec la [Stripe CLI](https://docs.stripe.com/stripe-cli) :
+```bash
+stripe login
+```
+```bash
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+```
+La commande affiche un `whsec_…` à mettre dans `.env.local` (il est différent de celui de production).
+
+### Reçu envoyé au client
+**Paramètres → E-mails clients** : activez « Paiements réussis ». Stripe envoie alors
+automatiquement un reçu à l'adresse saisie par le client.
+
+### Tester un paiement
+Carte `4242 4242 4242 4242`, date future quelconque, CVC quelconque.
+Pour simuler un abandon : cliquez sur « ← » dans la page Stripe ; la commande reste « en attente ».
+
+### Passer en réel
+Activez votre compte Stripe, basculez en **mode Live**, remplacez `STRIPE_SECRET_KEY` par la
+clé `sk_live_…`, créez le webhook en mode Live et mettez à jour `STRIPE_WEBHOOK_SECRET`.
+
+## 3. Variables d'environnement
+
+Copiez `.env.example` en `.env.local` et remplissez-le :
+
+| Variable | Valeur |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` en local, `https://votre-domaine.fr` en production |
+| `STRIPE_SECRET_KEY` | `sk_test_…` puis `sk_live_…` |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_…` |
+| `SUPABASE_URL` | URL du projet Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | clé service_role |
+| `ADMIN_PASSWORD` | mot de passe de `/admin` (long et unique) |
+| `ADMIN_SESSION_SECRET` | chaîne aléatoire, ex. sortie de `openssl rand -hex 32` |
+
+`.env.local` est ignoré par git : aucune clé n'est jamais commitée.
+
+## 4. Lancer en local
+
+```bash
+npm install
+```
+```bash
+npm run dev
+```
+Ouvrez http://localhost:3000 (et lancez `stripe listen` en parallèle).
+
+## 5. Déployer sur Vercel
+
+1. Importez le dépôt GitHub sur [vercel.com](https://vercel.com) (framework détecté : Next.js).
+2. **Settings → Environment Variables** : ajoutez toutes les variables ci-dessus.
+3. Déployez, puis créez le webhook Stripe de production avec l'URL Vercel (ou votre domaine)
+   et mettez à jour `STRIPE_WEBHOOK_SECRET` + `NEXT_PUBLIC_SITE_URL`, puis redéployez.
+
+## Espace admin
+
+`/admin` → mot de passe `ADMIN_PASSWORD`. Session de 12 h (cookie sécurisé, signé).
+Tableau des commandes, filtres par statut et par offre, total encaissé, export CSV
+(séparateur `;`, s'ouvre directement dans Excel).

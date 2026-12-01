@@ -1,0 +1,37 @@
+import "server-only";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { env } from "./env";
+import type { OffreId, Statut } from "./offres";
+
+export type Commande = {
+  id: string;
+  email: string;
+  offre: OffreId;
+  prix: number;
+  statut: Statut;
+  stripe_session_id: string | null;
+  created_at: string;
+  paid_at: string | null;
+};
+
+let client: SupabaseClient | null = null;
+
+/** Client Supabase serveur (clé service_role) — ne jamais importer côté navigateur. */
+export function db(): SupabaseClient {
+  if (!client) {
+    client = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+  return client;
+}
+
+/** Passe une commande à « payé » (idempotent). */
+export async function marquerPayee(commandeId: string, sessionId: string) {
+  const { error } = await db()
+    .from("commandes")
+    .update({ statut: "paye", paid_at: new Date().toISOString(), stripe_session_id: sessionId })
+    .eq("id", commandeId)
+    .eq("statut", "en_attente");
+  if (error) throw new Error(`Supabase : ${error.message}`);
+}

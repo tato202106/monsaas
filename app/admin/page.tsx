@@ -1,0 +1,134 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { estAdmin } from "@/lib/auth";
+import { listerCommandes, lireFiltres } from "@/lib/commandes";
+import { OFFRES, STATUTS, formatPrix, getOffre } from "@/lib/offres";
+import { deconnexion } from "./actions";
+
+export const metadata = { title: "Commandes — Admin", robots: { index: false } };
+export const dynamic = "force-dynamic";
+
+const dateFr = new Intl.DateTimeFormat("fr-FR", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "Europe/Paris",
+});
+
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ statut?: string; offre?: string }>;
+}) {
+  if (!(await estAdmin())) redirect("/admin/login");
+
+  const filtres = lireFiltres(await searchParams);
+  const [commandes, toutes] = await Promise.all([
+    listerCommandes(filtres),
+    listerCommandes({}),
+  ]);
+
+  const totalEncaisse = toutes.filter((c) => c.statut === "paye").reduce((s, c) => s + c.prix, 0);
+  const encaisseFiltre = commandes.filter((c) => c.statut === "paye").reduce((s, c) => s + c.prix, 0);
+  const nbPayees = toutes.filter((c) => c.statut === "paye").length;
+  const nbAttente = toutes.length - nbPayees;
+  const filtreActif = Boolean(filtres.statut || filtres.offre);
+
+  const qs = new URLSearchParams();
+  if (filtres.statut) qs.set("statut", filtres.statut);
+  if (filtres.offre) qs.set("offre", filtres.offre);
+
+  return (
+    <main className="admin">
+      <div className="container">
+        <header className="admin__entete">
+          <h1>Commandes</h1>
+          <form action={deconnexion}>
+            <button className="btn btn--ghost" type="submit">Se déconnecter</button>
+          </form>
+        </header>
+
+        <section className="stats">
+          <div className="stat">
+            <p className="stat__label">Total encaissé</p>
+            <p className="stat__valeur">{formatPrix(totalEncaisse)}</p>
+          </div>
+          <div className="stat">
+            <p className="stat__label">Commandes payées</p>
+            <p className="stat__valeur">{nbPayees}</p>
+          </div>
+          <div className="stat">
+            <p className="stat__label">En attente de paiement</p>
+            <p className="stat__valeur">{nbAttente}</p>
+          </div>
+        </section>
+
+        <form className="filtres" method="get">
+          <label>
+            Statut
+            <select name="statut" defaultValue={filtres.statut ?? ""}>
+              <option value="">Tous</option>
+              {Object.entries(STATUTS).map(([v, l]) => (
+                <option key={v} value={v}>{l}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Offre
+            <select name="offre" defaultValue={filtres.offre ?? ""}>
+              <option value="">Toutes</option>
+              {OFFRES.map((o) => (
+                <option key={o.id} value={o.id}>{o.nom}</option>
+              ))}
+            </select>
+          </label>
+          <button className="btn btn--primary" type="submit">Filtrer</button>
+          {filtreActif && <Link href="/admin" className="btn btn--ghost">Réinitialiser</Link>}
+          <a className="btn btn--outline filtres__export" href={`/api/admin/export?${qs}`}>
+            Exporter en CSV
+          </a>
+        </form>
+
+        {filtreActif && (
+          <p className="admin__resume">
+            {commandes.length} commande{commandes.length > 1 ? "s" : ""} · encaissé sur cette
+            sélection : <strong>{formatPrix(encaisseFiltre)}</strong>
+          </p>
+        )}
+
+        <div className="tableau">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>E-mail</th>
+                <th>Offre</th>
+                <th className="num">Prix</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {commandes.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="vide">Aucune commande pour le moment.</td>
+                </tr>
+              )}
+              {commandes.map((c) => (
+                <tr key={c.id}>
+                  <td data-label="Date">{dateFr.format(new Date(c.created_at))}</td>
+                  <td data-label="E-mail">
+                    <a href={`mailto:${c.email}`}>{c.email}</a>
+                  </td>
+                  <td data-label="Offre">{getOffre(c.offre)?.nom ?? c.offre}</td>
+                  <td data-label="Prix" className="num">{formatPrix(c.prix)}</td>
+                  <td data-label="Statut">
+                    <span className={`statut statut--${c.statut}`}>{STATUTS[c.statut]}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  );
+}
