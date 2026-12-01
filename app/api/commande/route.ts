@@ -4,6 +4,7 @@ import { emailValide } from "@/lib/email";
 import { ErreurConfig, siteUrl } from "@/lib/env";
 import { getOffre, SITE } from "@/lib/offres";
 import { lignePaiement, stripe } from "@/lib/stripe";
+import { diagnostiquerErreurBdd } from "@/lib/supabase-config";
 
 export const runtime = "nodejs";
 
@@ -64,11 +65,14 @@ export async function POST(req: Request) {
       .insert({ email, offre: offre.id, prix: paiement.montant, statut: "en_attente" })
       .select("*") // inclut code_suivi si la migration du suivi a été faite
       .single();
-    if (error || !data) throw new Error(error?.message ?? "insertion vide");
+    if (error || !data) throw error ?? new Error("insertion vide");
     commandeId = data.id;
     codeSuivi = data.code_suivi ?? undefined;
   } catch (err) {
-    return echec(err instanceof ErreurConfig ? "CONFIG_BDD" : "BDD", err, 500);
+    if (err instanceof ErreurConfig) return echec("CONFIG_BDD", err, 500);
+    const diag = diagnostiquerErreurBdd(err);
+    console.error(`[commande] ${diag.code} : ${diag.conseil}`);
+    return echec(diag.code, err, 500);
   }
 
   // 2. Session Stripe Checkout

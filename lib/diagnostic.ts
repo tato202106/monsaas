@@ -3,6 +3,7 @@ import { db } from "./db";
 import { envOptionnelle } from "./env";
 import { OFFRES, formatPrix } from "./offres";
 import { lignePaiement, stripe, VARIABLES_PRIX } from "./stripe";
+import { diagnostiquerErreurBdd, normaliserUrlSupabase, typeCleSupabase } from "./supabase-config";
 
 export type Etat = "ok" | "erreur" | "attention";
 export type Verification = { nom: string; etat: Etat; detail: string };
@@ -29,31 +30,36 @@ export async function verifierConfiguration(origine: string): Promise<Verificati
   // --- Supabase ---
   const url = envOptionnelle("SUPABASE_URL");
   const cle = envOptionnelle("SUPABASE_SERVICE_ROLE_KEY");
-  res.push(
-    !url
-      ? { nom: "SUPABASE_URL", etat: "erreur", detail: "Absente." }
-      : !/^https:\/\/[^/]+\.supabase\.co\/?$/.test(url)
-        ? { nom: "SUPABASE_URL", etat: "attention", detail: `Format inhabituel : ${url} (attendu : https://xxxx.supabase.co, sans rien après).` }
-        : { nom: "SUPABASE_URL", etat: "ok", detail: url },
-  );
+  if (!url) {
+    res.push({ nom: "SUPABASE_URL", etat: "erreur", detail: "Absente." });
+  } else {
+    const corrigee = normaliserUrlSupabase(url);
+    res.push(
+      !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(corrigee)
+        ? { nom: "SUPABASE_URL", etat: "attention", detail: `Format inhabituel : ${url} (attendu : https://xxxx.supabase.co).` }
+        : corrigee !== url
+          ? { nom: "SUPABASE_URL", etat: "attention", detail: `Corrigée automatiquement en ${corrigee} — mettez plutôt cette valeur exacte dans Vercel.` }
+          : { nom: "SUPABASE_URL", etat: "ok", detail: url },
+    );
+  }
   if (!cle) {
     res.push({ nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "erreur", detail: "Absente." });
-  } else if (cle.startsWith("sb_publishable_")) {
-    res.push({ nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "erreur", detail: "C'est la clé « publishable » : il faut la clé « secret » (sb_secret_…) ou « service_role »." });
   } else {
-    res.push({ nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "ok", detail: "Présente." });
+    const type = typeCleSupabase(cle);
+    res.push(
+      type === "publique"
+        ? { nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "erreur", detail: "C'est la clé PUBLIQUE (anon / publishable) : elle ne peut pas enregistrer de commande. Mettez la clé secrète (sb_secret_…) ou service_role." }
+        : type === "inconnue"
+          ? { nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "attention", detail: "Format de clé non reconnu : attendu sb_secret_… ou une clé service_role (eyJ…)." }
+          : { nom: "SUPABASE_SERVICE_ROLE_KEY", etat: "ok", detail: type === "secret" ? "Clé secrète (sb_secret_…)." : "Clé service_role." },
+    );
   }
   if (url && cle) {
     try {
       const { error } = await db().from("commandes").select("id", { head: true, count: "exact" });
       if (error) {
-        const m = error.message || "";
-        const detail = /does not exist|PGRST205|schema cache/i.test(m + (error.code ?? ""))
-          ? "La table « commandes » n'existe pas : exécutez supabase/schema.sql dans SQL Editor."
-          : /invalid api key|jwt|401|unauthorized/i.test(m)
-            ? "Clé refusée par Supabase : vérifiez SUPABASE_SERVICE_ROLE_KEY (clé secret / service_role)."
-            : `Erreur Supabase : ${m || error.code || "réponse inattendue — vérifiez SUPABASE_URL (https://xxxx.supabase.co) et la clé."}`;
-        res.push({ nom: "Connexion à la base de données", etat: "erreur", detail });
+        const diag = diagnostiquerErreurBdd(error);
+        res.push({ nom: "Connexion à la base de données", etat: "erreur", detail: `${diag.conseil} (code : ${diag.code})` });
       } else {
         res.push({ nom: "Connexion à la base de données", etat: "ok", detail: "Table « commandes » accessible." });
         const suivi = await db()

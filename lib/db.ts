@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { env } from "./env";
+import { normaliserUrlSupabase } from "./supabase-config";
 import type { OffreId, Statut } from "./offres";
 
 export type Commande = {
@@ -25,7 +26,7 @@ let client: SupabaseClient | null = null;
 /** Client Supabase serveur (clé service_role) — ne jamais importer côté navigateur. */
 export function db(): SupabaseClient {
   if (!client) {
-    client = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+    client = createClient(normaliserUrlSupabase(env("SUPABASE_URL")), env("SUPABASE_SERVICE_ROLE_KEY"), {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
