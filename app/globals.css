@@ -777,3 +777,47 @@ body:has(.sombre) { background: #030409; }
 }
 /* Accueil marbre : plus de rayons lumineux (ni autour du cercle, ni dans l'appel final) */
 .accueil-marbre .cta-final::before { display: none; }
+
+/* =====================================================================
+   ACCUEIL SUR TÉLÉPHONE : cercle entier, centré, textes adaptés
+   ===================================================================== */
+.seulement-mobile { display: none; }
+@media (max-width: 640px) {
+  .seulement-ordi { display: none !important; }
+  .seulement-mobile { display: revert; }
+  ul.seulement-mobile { display: flex; }
+
+  .hero-x {
+    --cercle: min(calc(100vw - 28px), 400px);
+    min-height: 100svh;
+    padding: 84px 0 28px;
+    align-content: center; row-gap: 22px;
+  }
+  .hero-x__scene { justify-self: center; margin-left: 0; }
+  .hero-x__contenu { width: 76%; padding: 0; }
+  .pilule { font-size: 11px; padding: 5px 11px; gap: 7px; }
+  .pilule__point { width: 6px; height: 6px; }
+  .hero-x h1 { font-size: clamp(24px, 7.6vw, 31px); line-height: 1.12; margin: 12px 0 8px; letter-spacing: -0.03em; }
+  .hero-x__accroche { font-size: 13.5px; line-height: 1.45; margin-bottom: 16px; }
+  .btn--lumiere { padding: 12px 20px; font-size: 15px; }
+  .hero-x__garanties--dessous {
+    justify-self: center; margin: 0; padding: 0 20px;
+    max-width: 360px; font-size: 13px; gap: 6px 16px; color: rgba(235, 238, 250, 0.8);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 14px rgba(3, 4, 9, 0.9);
+  }
+}
+@media (max-width: 360px) {
+  .hero-x__accroche { font-size: 12.5px; }
+  .hero-x h1 { font-size: 23px; }
+}
+@media (max-width: 640px) {
+  .pilule, .btn--lumiere, .nav-verre__logo { white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .hero-x__contenu { width: 84%; }
+  .pilule { font-size: 10px; padding: 4px 9px; }
+  .btn--lumiere { padding: 11px 16px; font-size: 14px; }
+  .nav-verre { padding-left: 12px; }
+  .nav-verre__logo { letter-spacing: 0.1em; font-size: 12px; gap: 8px; }
+  .nav-verre .btn { padding: 8px 12px; font-size: 13px; }
+}

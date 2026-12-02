@@ -10,6 +10,8 @@ export const SITE = {
   titre: "Commande ton SaaS clé en main.",
   accroche:
     "Tu as une idée ? On conçoit, on développe et on met en ligne ton SaaS : design, comptes clients, paiement en ligne. Livré sous 24 heures, prêt à vendre.",
+  /** Version courte de l'accroche, affichée sur téléphone. */
+  accrocheCourte: "On conçoit, on développe et on met en ligne ton SaaS. Livré sous 24 h, prêt à vendre.",
   contactEmail: "contact@exemple.fr",
   /**
    * Mention affichée à côté des prix.

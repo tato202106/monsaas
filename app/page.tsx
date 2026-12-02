@@ -7,6 +7,15 @@ import { AVANTAGES, CHEMIN, FAQ, GARANTIE, PAIEMENT_PREMIUM, SECURITE, SITE } fr
 const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
+  const garanties = (
+    <>
+      <li>✓ Paiement sécurisé</li>
+      {SITE.paiementEnFois > 1 && <li>✓ Payable en {SITE.paiementEnFois}× sans frais</li>}
+      <li>✓ Livré sous {SITE.delai}</li>
+      <li>✓ Satisfait ou remboursé</li>
+    </>
+  );
+
   return (
     <div className="sombre accueil-marbre">
       {/* Arrière-plan de toute la page : marbre blanc / bleu marine, flouté et animé */}
@@ -21,31 +30,39 @@ export default function LandingPage() {
           <div className="hero-x__scene">
             <div className="hero-x__halo hero-x__halo--lisere" aria-hidden />
             <div className="hero-x__cercle">
-            <div className="hero-x__contenu">
-              <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
-                <span className="pilule__point" aria-hidden />
-                {SITE.produit} · livré sous {SITE.delai}
-              </p>
-              <h1 className="apparition" style={{ "--d": "0.45s" } as React.CSSProperties}>
-                {SITE.titre}
-              </h1>
-              <p className="hero-x__accroche apparition" style={{ "--d": "0.6s" } as React.CSSProperties}>
-                {SITE.accroche}
-              </p>
-              <div className="apparition" style={{ "--d": "0.75s" } as React.CSSProperties}>
-                <Link href="/commencer" className="btn btn--primary btn--lumiere">
-                  Commencer mon projet <span aria-hidden>→</span>
-                </Link>
+              <div className="hero-x__contenu">
+                <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
+                  <span className="pilule__point" aria-hidden />
+                  {SITE.produit} · livré sous {SITE.delai}
+                </p>
+                <h1 className="apparition" style={{ "--d": "0.45s" } as React.CSSProperties}>
+                  {SITE.titre}
+                </h1>
+                <p className="hero-x__accroche apparition" style={{ "--d": "0.6s" } as React.CSSProperties}>
+                  <span className="seulement-ordi">{SITE.accroche}</span>
+                  <span className="seulement-mobile">{SITE.accrocheCourte}</span>
+                </p>
+                <div className="apparition" style={{ "--d": "0.75s" } as React.CSSProperties}>
+                  <Link href="/commencer" className="btn btn--primary btn--lumiere">
+                    Commencer mon projet <span aria-hidden>→</span>
+                  </Link>
+                </div>
+                <ul
+                  className="hero-x__garanties seulement-ordi apparition"
+                  style={{ "--d": "0.9s" } as React.CSSProperties}
+                >
+                  {garanties}
+                </ul>
               </div>
-              <ul className="hero-x__garanties apparition" style={{ "--d": "0.9s" } as React.CSSProperties}>
-                <li>✓ Paiement sécurisé</li>
-                {SITE.paiementEnFois > 1 && <li>✓ Payable en {SITE.paiementEnFois}× sans frais</li>}
-                <li>✓ Livré sous {SITE.delai}</li>
-                <li>✓ Satisfait ou remboursé</li>
-              </ul>
             </div>
           </div>
-          </div>
+          {/* Sur téléphone, les garanties passent sous le cercle */}
+          <ul
+            className="hero-x__garanties hero-x__garanties--dessous seulement-mobile apparition"
+            style={{ "--d": "0.9s" } as React.CSSProperties}
+          >
+            {garanties}
+          </ul>
         </section>
 
         {/* CE QUE TU REÇOIS */}
