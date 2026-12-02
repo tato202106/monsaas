@@ -775,3 +775,5 @@ body:has(.sombre) { background: #030409; }
   .hero-x { --cercle: min(140vw, 600px); }
   .hero-x__garanties { font-size: 12px; gap: 4px 12px; margin-top: 16px; }
 }
+/* Accueil marbre : plus de rayons lumineux (ni autour du cercle, ni dans l'appel final) */
+.accueil-marbre .cta-final::before { display: none; }

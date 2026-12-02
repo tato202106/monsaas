@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Rayons } from "@/components/FondLumineux";
 import FondMarbre from "@/components/FondMarbre";
 import NavVerre from "@/components/NavVerre";
 import Revelation from "@/components/Revelation";
@@ -18,9 +17,9 @@ export default function LandingPage() {
       <main>
         {/* HERO */}
         <section className="hero-x">
-          {/* Scène : les rayons et le halo partagent exactement le centre du cercle noir */}
+          {/* Scène : cercle noir centré, liseré lumineux sur son bord */}
           <div className="hero-x__scene">
-            <Rayons halo />
+            <div className="hero-x__halo hero-x__halo--lisere" aria-hidden />
             <div className="hero-x__cercle">
             <div className="hero-x__contenu">
               <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
