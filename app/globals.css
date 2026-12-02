@@ -712,3 +712,24 @@ body:has(.sombre) { background: #030409; }
 .parcours__decor .hero-x__scene,
 .parcours__decor .fond-lumineux { filter: blur(16px) saturate(120%); }
 .parcours__decor .hero-x__scene { transform: scale(1.04); }
+
+/* ---------- Questionnaire : fond « marbre liquide » flouté et animé ---------- */
+.fond-marbre { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #223247; }
+.fond-marbre__canvas, .fond-marbre__image {
+  position: absolute; inset: -6%; width: 112%; height: 112%;
+  filter: blur(18px) saturate(110%);
+}
+.fond-marbre__image {
+  background: url("/fond-marbre.jpg") center / cover no-repeat;
+  animation: marbre-derive 40s ease-in-out infinite alternate;
+}
+@keyframes marbre-derive {
+  from { transform: scale(1.2) rotate(0deg) translate(0, 0); }
+  to { transform: scale(1.45) rotate(8deg) translate(-3%, 2%); }
+}
+/* Voile sombre léger : garde le contraste avec le texte blanc */
+.fond-marbre__voile { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(3, 4, 9, 0.25), rgba(3, 4, 9, 0.5)); }
+.page-marbre .parcours__carte { background: rgba(8, 10, 18, 0.74); }
+.page-marbre .parcours__carte--large { background: rgba(8, 10, 18, 0.66); }
+.page-marbre .nav-verre { background: rgba(6, 8, 14, 0.72); }
+@media (prefers-reduced-motion: reduce) { .fond-marbre__image { animation: none; } }
