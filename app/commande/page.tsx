@@ -1,7 +1,7 @@
 import NavVerre from "@/components/NavVerre";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getOffre, formatPrix, SITE } from "@/lib/offres";
+import { GARANTIE, getOffre, formatPrix, SITE, texteEnFois } from "@/lib/offres";
 import CommandeForm from "./CommandeForm";
 import Vedette from "@/components/Vedette";
 
@@ -40,7 +40,10 @@ export default async function CommandePage({
             <p className="recap__label">Offre choisie</p>
             <p className="recap__nom">Offre {offre.nom}</p>
           </div>
-          <p className="recap__prix">{formatPrix(offre.prix)}</p>
+          <div className="recap__droite">
+            <p className="recap__prix">{formatPrix(offre.prix)}</p>
+            {texteEnFois(offre.prix) && <p className="recap__enfois">{texteEnFois(offre.prix)}</p>}
+          </div>
         </div>
 
         <Vedette offre={offre} />
@@ -55,7 +58,8 @@ export default async function CommandePage({
         <CommandeForm offreId={offre.id} />
 
         <p className="mention">
-          🔒 Paiement sécurisé par Stripe. Ton SaaS t'est livré sous 24 h après le paiement.
+          🔒 Paiement sécurisé par Stripe{SITE.paiementEnFois > 1 && `, en ${SITE.paiementEnFois}× sans frais avec Klarna`}. Ton
+          SaaS t'est livré sous 24 h après le paiement. 🛡️ {GARANTIE.titre}.
         </p>
       </div>
     </main>

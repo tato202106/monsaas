@@ -742,3 +742,11 @@ body:has(.sombre) { background: #030409; }
 .hero-x__halo--lisere {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 24px 4px rgba(170, 190, 255, 0.45), 0 0 70px 14px rgba(110, 140, 255, 0.25);
 }
+
+/* ---------- Paiement en plusieurs fois, garantie, comparaison ---------- */
+.carte__enfois { margin: -12px 0 18px; font-size: 14px; font-weight: 600; color: var(--accent-fonce); }
+.carte__enfois span { font-weight: 400; color: var(--texte-doux); }
+.carte__garantie { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--texte-doux); }
+.comparaison { text-align: center; color: var(--texte-doux); font-size: 14px; margin: -14px auto 24px; max-width: 760px; }
+.recap__droite { text-align: right; }
+.recap__enfois { margin: 2px 0 0; font-size: 12px; color: var(--texte-doux); }

@@ -38,6 +38,7 @@ export default function LandingPage() {
               </div>
               <ul className="hero-x__garanties apparition" style={{ "--d": "0.9s" } as React.CSSProperties}>
                 <li>✓ Paiement sécurisé</li>
+                {SITE.paiementEnFois > 1 && <li>✓ Payable en {SITE.paiementEnFois}× sans frais</li>}
                 <li>✓ Livré sous {SITE.delai}</li>
                 <li>✓ Satisfait ou remboursé</li>
               </ul>

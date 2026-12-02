@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Vedette from "@/components/Vedette";
 import { emailValide } from "@/lib/email";
-import { OFFRES, formatPrix, getOffre, type OffreId } from "@/lib/offres";
+import { GARANTIE, OFFRES, SITE, formatPrix, getOffre, texteEnFois, type OffreId } from "@/lib/offres";
 import {
   NB_QUESTIONS,
   QUESTIONS,
@@ -191,6 +191,8 @@ export default function Parcours({ annule }: { annule: boolean }) {
           <p className="conseil__libre">Tu restes libre de choisir l'offre qui te convient.</p>
         </div>
 
+        {SITE.comparaison && <p className="comparaison">{SITE.comparaison} Ici, prix fixe, sans surprise.</p>}
+
         {messageErreur}
 
         <div className="offres">
@@ -203,8 +205,13 @@ export default function Parcours({ annule }: { annule: boolean }) {
                 <p className="carte__desc">{offre.description}</p>
                 <p className="carte__prix">
                   {formatPrix(offre.prix)}
-                  <span> TTC</span>
+                  <span> {SITE.mentionPrix}</span>
                 </p>
+                {texteEnFois(offre.prix) && (
+                  <p className="carte__enfois">
+                    {texteEnFois(offre.prix)} <span>avec Klarna</span>
+                  </p>
+                )}
                 <Vedette offre={offre} />
                 <ul className="carte__liste">
                   {offre.inclutPrecedente && <li className="carte__inclut">{offre.inclutPrecedente}, plus :</li>}
@@ -220,12 +227,15 @@ export default function Parcours({ annule }: { annule: boolean }) {
                 >
                   {envoi === offre.id ? "Redirection vers le paiement…" : "Choisir cette offre"}
                 </button>
+                <p className="carte__garantie">🛡️ {GARANTIE.titre}</p>
               </article>
             );
           })}
         </div>
         <p className="parcours__note">
-          🔒 Paiement sécurisé par Stripe · Commande pour <strong>{email}</strong> · Livré sous 24 h
+          🔒 Paiement sécurisé par Stripe
+          {SITE.paiementEnFois > 1 && <> · {SITE.paiementEnFois}× sans frais avec Klarna</>} · Commande pour{" "}
+          <strong>{email}</strong> · Livré sous 24 h
         </p>
       </div>
     );

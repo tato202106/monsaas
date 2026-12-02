@@ -11,6 +11,15 @@ export const SITE = {
   accroche:
     "Tu as une idée ? On conçoit, on développe et on met en ligne ton SaaS : design, comptes clients, paiement en ligne. Livré sous 24 heures, prêt à vendre.",
   contactEmail: "contact@exemple.fr",
+  /**
+   * Mention affichée à côté des prix.
+   * Auto-entrepreneur sans TVA : remplacez par "TVA non applicable, art. 293 B du CGI".
+   */
+  mentionPrix: "TTC",
+  /** Paiement en plusieurs fois sans frais (Klarna, activé dans Stripe). 0 pour le masquer. */
+  paiementEnFois: 3,
+  /** Comparaison affichée près des offres (restez honnête : pas de faux prix barrés). */
+  comparaison: "Un SaaS sur mesure se facture souvent plusieurs milliers d'euros en agence.",
 };
 
 export type OffreId = "essentiel" | "pro" | "premium";
@@ -31,7 +40,7 @@ export const OFFRES: Offre[] = [
   {
     id: "essentiel",
     nom: "Essentiel",
-    prix: 19900,
+    prix: 14900,
     description: "Pour présenter ton idée et récolter tes premiers inscrits.",
     fonctionnalites: [
       "Landing page de ton SaaS",
@@ -42,7 +51,7 @@ export const OFFRES: Offre[] = [
   {
     id: "pro",
     nom: "Pro",
-    prix: 39900,
+    prix: 34900,
     description: "Pour lancer ton SaaS avec tes premiers utilisateurs.",
     inclutPrecedente: "Tout l'Essentiel",
     fonctionnalites: [
@@ -55,7 +64,7 @@ export const OFFRES: Offre[] = [
   {
     id: "premium",
     nom: "Premium",
-    prix: 59900,
+    prix: 54900,
     description: "Pour un SaaS qui encaisse dès le premier jour.",
     inclutPrecedente: "Tout le Pro",
     vedette: {
@@ -133,6 +142,11 @@ export const FAQ: { question: string; reponse: string }[] = [
       "Oui, avec l'offre Premium : on crée et configure ta plateforme de paiement Stripe (abonnements, paiements uniques, factures automatiques) et on la branche à ton SaaS. L'argent de tes clients arrive directement sur ton compte, nous n'y touchons jamais.",
   },
   {
+    question: "Puis-je payer en plusieurs fois ?",
+    reponse:
+      "Oui : sur la page de paiement, tu peux choisir de payer en 3 fois sans frais avec Klarna (sous réserve d'acceptation par Klarna). Nous recevons le paiement, toi tu le répartis sur 3 mois.",
+  },
+  {
     question: "Le paiement est-il sécurisé ?",
     reponse:
       "Oui. Le paiement est traité par Stripe, leader du paiement en ligne. Nous n'avons jamais accès à tes coordonnées bancaires.",
@@ -140,7 +154,7 @@ export const FAQ: { question: string; reponse: string }[] = [
   {
     question: "Y a-t-il un abonnement ?",
     reponse:
-      "Non. Tu paies une seule fois le prix de l'offre choisie. Seuls le nom de domaine et l'hébergement éventuels restent à ta charge (souvent moins de 30 € par an), et à ton nom.",
+      "Non. Tu paies une seule fois le prix de l'offre choisie (ou en 3 fois sans frais). Seuls le nom de domaine et l'hébergement éventuels restent à ta charge (souvent moins de 30 € par an), et à ton nom.",
   },
 ];
 
@@ -156,6 +170,16 @@ export const APRES_PAIEMENT =
 
 export function getOffre(id: string | null | undefined): Offre | undefined {
   return OFFRES.find((o) => o.id === id);
+}
+
+/** « ou 3 × 183 € sans frais » — null si le paiement en plusieurs fois est désactivé. */
+export function texteEnFois(centimes: number): string | null {
+  const n = SITE.paiementEnFois;
+  if (!n || n < 2) return null;
+  // Montant exact seulement s'il tombe juste (sinon Klarna répartit les centimes autrement)
+  return centimes % (n * 100) === 0
+    ? `ou ${n} × ${formatPrix(centimes / n)} sans frais`
+    : `ou en ${n} fois sans frais`;
 }
 
 export function formatPrix(centimes: number): string {
