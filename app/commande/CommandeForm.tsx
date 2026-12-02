@@ -13,7 +13,7 @@ export default function CommandeForm({ offreId }: { offreId: OffreId }) {
     e.preventDefault();
     const valeur = email.trim();
     if (!emailValide(valeur)) {
-      setErreur("Merci de saisir une adresse e-mail valide (ex. nom@domaine.fr).");
+      setErreur("Saisis une adresse e-mail valide (ex. nom@domaine.fr).");
       return;
     }
     setErreur(null);
@@ -33,7 +33,7 @@ export default function CommandeForm({ offreId }: { offreId: OffreId }) {
       setErreur(
         err instanceof Error && err.message !== "Failed to fetch"
           ? err.message
-          : "Connexion impossible. Vérifiez votre connexion internet et réessayez.",
+          : "Connexion impossible. Vérifie ta connexion internet et réessaie.",
       );
       setEnvoi(false);
     }
@@ -41,7 +41,7 @@ export default function CommandeForm({ offreId }: { offreId: OffreId }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="form">
-      <label htmlFor="email">Votre adresse e-mail</label>
+      <label htmlFor="email">Ton adresse e-mail</label>
       <input
         id="email"
         type="email"

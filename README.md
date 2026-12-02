@@ -1,22 +1,30 @@
-# Tunnel de vente en 3 étapes
+# Tunnel de vente — SaaS clé en main
 
 Next.js 16 (App Router) · Supabase (Postgres) · Stripe Checkout · déploiement Vercel.
 
 ```
-Landing (/)  →  E-mail (/commande?offre=pro)  →  Stripe Checkout  →  Merci (/merci)
-                     │                                  │
-                     └─ commande « en attente » en BDD   └─ webhook → statut « payé »
-Admin : /admin (mot de passe)  — tableau, filtres, total encaissé, export CSV,
-        /admin/commandes/[id] — avancement + message au client, /admin/configuration
-Client : /suivi — suivi de commande (n° de commande + e-mail)
+Landing animée (/)  →  /commencer : e-mail → 5 questions → offre conseillée + 3 offres
+        →  Stripe Checkout  →  Merci (/merci, n° de commande)  →  Suivi (/suivi)
+Admin : /admin — commandes, réponses au questionnaire, avancement, export CSV, /admin/configuration
 ```
 
 Le client **paie d'abord**, puis vous lui livrez son site par e-mail. Une commande
 abandonnée reste « en attente de paiement » : son e-mail est visible dans `/admin` pour le relancer.
 
+## Le questionnaire
+
+5 questions avant de proposer les offres : l'idée de SaaS, la cible (B2B / B2C), la façon de
+vendre, le style visuel imaginé, les besoins au lancement. Selon les réponses, une offre est
+**conseillée** (badge « Recommandée pour toi ») mais les 3 restent proposées.
+L'e-mail et les réponses ne sont enregistrés **que si le client choisit une offre** ; vous les
+retrouvez dans `/admin` → **Gérer** (et dans l'export CSV). Questions et règle de
+recommandation : `lib/questionnaire.ts`.
+
+Base existante : exécutez `supabase/migration-003-questionnaire.sql` dans Supabase.
+
 ## Personnaliser l'offre
 
-Tout le contenu est dans **`lib/offres.ts`** : nom, titre, accroche, les 3 offres
+Tout le contenu est dans **`lib/offres.ts`** : nom, titre, accroche, délai, avantages, étapes, sécurité, les 3 offres
 (prix en centimes, fonctionnalités, badge « La plus populaire »), la FAQ, la garantie
 et le message de la page de remerciement. Les prix ne sont lus que côté serveur :
 un client ne peut pas les modifier.

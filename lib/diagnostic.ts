@@ -70,6 +70,14 @@ export async function verifierConfiguration(origine: string): Promise<Verificati
             ? { nom: "Suivi de commande", etat: "erreur", detail: `${diagnostiquerErreurBdd(suivi.error, typeCleSupabase(cle)).conseil}` }
             : { nom: "Suivi de commande", etat: "ok", detail: "Colonnes du suivi présentes." },
         );
+        const questionnaire = await db()
+          .from("commandes")
+          .select("reponses, offre_recommandee", { head: true, count: "exact" });
+        res.push(
+          questionnaire.error
+            ? { nom: "Questionnaire", etat: "erreur", detail: "Colonnes du questionnaire absentes : exécutez supabase/migration-003-questionnaire.sql dans SQL Editor (les commandes passent quand même, mais sans les réponses)." }
+            : { nom: "Questionnaire", etat: "ok", detail: "Les réponses au questionnaire sont bien enregistrées." },
+        );
       }
     } catch (err) {
       res.push({ nom: "Connexion à la base de données", etat: "erreur", detail: `Impossible de joindre Supabase : ${message(err)}` });

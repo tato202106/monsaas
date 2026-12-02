@@ -1,14 +1,15 @@
 /**
- * ✏️  C'EST ICI QUE VOUS PERSONNALISEZ VOTRE OFFRE.
+ * ✏️  C'EST ICI QUE VOUS PERSONNALISEZ VOTRE OFFRE ET LES TEXTES DU SITE.
  * Les prix sont définis côté serveur : le client ne peut jamais les modifier.
  */
 
 export const SITE = {
   nom: "Studio Web",
-  produit: "création de site web",
-  titre: "Votre site web professionnel, livré clé en main",
+  produit: "SaaS clé en main",
+  delai: "24 heures",
+  titre: "Commande ton SaaS clé en main.",
   accroche:
-    "Un site moderne, rapide et pensé pour convertir vos visiteurs en clients. Vous choisissez la formule, on s'occupe de tout.",
+    "Tu as une idée ? On conçoit, on développe et on met en ligne ton SaaS : design, comptes clients, paiement en ligne. Livré sous 24 heures, prêt à vendre.",
   contactEmail: "contact@exemple.fr",
 };
 
@@ -29,68 +30,101 @@ export const OFFRES: Offre[] = [
     id: "essentiel",
     nom: "Essentiel",
     prix: 19900,
-    description: "Pour être présent en ligne rapidement.",
+    description: "Pour présenter ton idée et récolter tes premiers inscrits.",
     fonctionnalites: [
-      "Site vitrine une page (one-page)",
-      "Design responsive mobile & tablette",
-      "Formulaire de contact",
+      "Landing page de ton SaaS",
+      "Design responsive (mobile, tablette, ordinateur)",
+      "Formulaire de liste d'attente",
     ],
   },
   {
     id: "pro",
     nom: "Pro",
     prix: 39900,
-    description: "Pour développer votre activité.",
+    description: "Pour lancer ton SaaS et encaisser tes premiers clients.",
     inclutPrecedente: "Tout l'Essentiel",
-    fonctionnalites: ["Jusqu'à 5 pages", "Optimisation SEO de base"],
+    fonctionnalites: [
+      "Inscription et connexion de tes clients",
+      "Paiement en ligne sécurisé (Stripe)",
+    ],
     populaire: true,
   },
   {
     id: "premium",
     nom: "Premium",
     prix: 59900,
-    description: "Pour une présence en ligne complète.",
+    description: "Pour un SaaS complet, prêt à grandir.",
     inclutPrecedente: "Tout le Pro",
     fonctionnalites: [
-      "Blog intégré",
-      "Prise de rendez-vous en ligne",
+      "Tableau de bord administrateur",
+      "E-mails automatiques (bienvenue, factures…)",
       "1 mois de maintenance inclus",
     ],
   },
 ];
 
+/** Ce que contient un SaaS clé en main (section « Ce que tu reçois » de l'accueil). */
+export const AVANTAGES: { icone: string; titre: string; texte: string }[] = [
+  { icone: "✦", titre: "Design sur mesure", texte: "Un design moderne, à ton image, pensé pour convertir tes visiteurs en clients." },
+  { icone: "◎", titre: "Comptes clients", texte: "Tes utilisateurs s'inscrivent, se connectent et retrouvent leur espace." },
+  { icone: "€", titre: "Paiement en ligne", texte: "Abonnement ou paiement unique, encaissé directement sur ton compte Stripe." },
+  { icone: "▦", titre: "Tableau de bord", texte: "Tu suis tes clients, tes ventes et ton activité depuis un seul écran." },
+  { icone: "▲", titre: "Mise en ligne incluse", texte: "On s'occupe de la mise en ligne : ton SaaS est accessible dès la livraison." },
+  { icone: "▢", titre: "Mobile & ordinateur", texte: "Parfaitement lisible et utilisable sur téléphone, tablette et ordinateur." },
+];
+
+/** Le chemin du client (section « Comment ça marche »). */
+export const CHEMIN: { titre: string; texte: string }[] = [
+  { titre: "Tu laisses ton e-mail", texte: "Pour qu'on puisse t'envoyer ton SaaS une fois prêt." },
+  { titre: "Tu réponds à 5 questions", texte: "Ta cible, ta façon de vendre, le style que tu imagines. 2 minutes chrono." },
+  { titre: "On te conseille la bonne offre", texte: "Selon tes réponses, on te recommande la formule adaptée. Tu restes libre de choisir." },
+  { titre: "Tu paies, on livre sous 24 h", texte: "Paiement sécurisé, puis ton SaaS t'est livré par e-mail sous 24 heures." },
+];
+
+export const SECURITE: { titre: string; texte: string }[] = [
+  { titre: "Paiement 100 % sécurisé", texte: "Le paiement est traité par Stripe. Nous n'avons jamais accès à tes coordonnées bancaires." },
+  { titre: "Connexion chiffrée", texte: "Toutes les pages sont servies en HTTPS : tes informations circulent de façon chiffrée." },
+  { titre: "Tes réponses restent privées", texte: "Tes réponses au questionnaire servent uniquement à concevoir ton SaaS. Elles ne sont jamais revendues." },
+  { titre: "Suivi en temps réel", texte: "Avec ton numéro de commande, tu suis l'avancement de ton SaaS à tout moment." },
+];
+
 export const FAQ: { question: string; reponse: string }[] = [
   {
-    question: "Comment ça se passe ?",
+    question: "C'est quoi, un SaaS clé en main ?",
     reponse:
-      "Vous choisissez votre formule et vous réglez en ligne. Dès la confirmation du paiement, nous réalisons votre site et nous vous l'envoyons par e-mail.",
+      "Un logiciel en ligne prêt à l'emploi, à ton nom : tes clients s'y inscrivent et paient pour l'utiliser. On s'occupe du design, du développement et de la mise en ligne — toi, tu n'as plus qu'à le vendre.",
   },
   {
-    question: "Quel est le délai de livraison ?",
+    question: "En combien de temps mon SaaS est-il livré ?",
     reponse:
-      "Votre site vous est envoyé sous 7 jours ouvrés pour l'Essentiel, 14 jours pour le Pro et 21 jours pour le Premium, à compter de votre paiement.",
+      "Sous 24 heures après ton paiement. Si un élément nous manque, on te contacte par e-mail. Tu peux suivre chaque étape sur la page « Suivre ma commande ».",
+  },
+  {
+    question: "Pourquoi un questionnaire avant de choisir l'offre ?",
+    reponse:
+      "Pour te conseiller la formule vraiment adaptée à ton projet, et pour que ton SaaS corresponde dès le départ à ce que tu imagines. Tu restes libre de choisir n'importe quelle offre.",
   },
   {
     question: "Le paiement est-il sécurisé ?",
     reponse:
-      "Oui. Le paiement est traité par Stripe, leader du paiement en ligne. Nous n'avons jamais accès à vos coordonnées bancaires.",
+      "Oui. Le paiement est traité par Stripe, leader du paiement en ligne. Nous n'avons jamais accès à tes coordonnées bancaires.",
   },
   {
-    question: "Le nom de domaine et l'hébergement sont-ils inclus ?",
+    question: "Y a-t-il un abonnement ?",
     reponse:
-      "Nous vous accompagnons pour les choisir et les configurer. Leur coût annuel (souvent moins de 30 €) reste à votre charge et à votre nom.",
+      "Non. Tu paies une seule fois le prix de l'offre choisie. Seuls le nom de domaine et l'hébergement éventuels restent à ta charge (souvent moins de 30 € par an), et à ton nom.",
   },
 ];
 
 export const GARANTIE = {
   titre: "Satisfait ou remboursé pendant 14 jours",
   texte:
-    "Si le site que nous vous envoyons ne vous convient pas, nous le retravaillons. Et si vous n'êtes toujours pas satisfait, nous vous remboursons intégralement, sans justification.",
+    "Si le SaaS livré ne te convient pas, on le retravaille. Et si tu n'es toujours pas satisfait, on te rembourse intégralement, sans justification.",
 };
 
 /** Message affiché sur la page de remerciement, après le paiement. */
 export const APRES_PAIEMENT =
-  "Nous commençons la réalisation de votre site et vous l'enverrons à cette adresse e-mail dès qu'il sera prêt.";
+  "On commence la création de ton SaaS tout de suite. Tu le recevras à cette adresse e-mail sous 24 heures.";
 
 export function getOffre(id: string | null | undefined): Offre | undefined {
   return OFFRES.find((o) => o.id === id);
@@ -112,22 +146,22 @@ export const ETAPES = [
   {
     id: "recue",
     nom: "Commande reçue",
-    description: "Votre paiement est confirmé et votre commande est enregistrée.",
+    description: "Ton paiement est confirmé et ta commande est enregistrée.",
   },
   {
     id: "en_traitement",
     nom: "En traitement",
-    description: "Nous étudions votre demande et préparons votre projet.",
+    description: "On étudie tes réponses et on prépare ton projet.",
   },
   {
     id: "en_realisation",
     nom: "En cours de réalisation",
-    description: "Votre site est en cours de création.",
+    description: "Ton SaaS est en cours de création.",
   },
   {
     id: "livree",
     nom: "Livrée",
-    description: "Votre site vous a été envoyé par e-mail.",
+    description: "Ton SaaS t'a été envoyé par e-mail.",
   },
 ] as const;
 

@@ -28,7 +28,7 @@ export async function rechercherCommande(
     if (!c) {
       return {
         erreur:
-          "Aucune commande ne correspond. Vérifiez le numéro et l'adresse e-mail utilisée lors de l'achat.",
+          "Aucune commande ne correspond. Vérifie le numéro et l'adresse e-mail utilisée lors de l'achat.",
       };
     }
     return {
@@ -49,6 +49,6 @@ export async function rechercherCommande(
     };
   } catch (err) {
     console.error("[suivi]", err);
-    return { erreur: "Le suivi est momentanément indisponible. Réessayez dans un instant." };
+    return { erreur: "Le suivi est momentanément indisponible. Réessaie dans un instant." };
   }
 }

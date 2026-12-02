@@ -153,7 +153,10 @@ export default async function AdminPage({
                   <td data-label="E-mail">
                     <a href={`mailto:${c.email}`}>{c.email}</a>
                   </td>
-                  <td data-label="Offre">{getOffre(c.offre)?.nom ?? c.offre}</td>
+                  <td data-label="Offre">
+                    {getOffre(c.offre)?.nom ?? c.offre}
+                    {c.reponses && <span className="texte-doux" title="Questionnaire rempli"> · 📋</span>}
+                  </td>
                   <td data-label="Prix" className="num">{formatPrix(c.prix)}</td>
                   <td data-label="Paiement">
                     <span className={`statut statut--${c.statut}`}>{STATUTS[c.statut]}</span>

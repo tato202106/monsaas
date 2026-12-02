@@ -1,70 +1,123 @@
 import Link from "next/link";
-import { FAQ, GARANTIE, OFFRES, SITE, formatPrix } from "@/lib/offres";
+import FondLumineux from "@/components/FondLumineux";
+import NavVerre from "@/components/NavVerre";
+import Revelation from "@/components/Revelation";
+import { AVANTAGES, CHEMIN, FAQ, GARANTIE, SECURITE, SITE } from "@/lib/offres";
+
+const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
   return (
-    <>
-      <header className="nav">
-        <div className="container nav__inner">
-          <span className="logo">{SITE.nom}</span>
-          <nav className="nav__liens">
-            <a href="#offres" className="nav__link">Nos offres</a>
-            <Link href="/suivi" className="nav__link nav__link--suivi">Suivre ma commande</Link>
-          </nav>
-        </div>
-      </header>
+    <div className="sombre">
+      <Revelation />
+      <NavVerre />
 
       <main>
         {/* HERO */}
-        <section className="hero">
-          <div className="container hero__inner">
-            <p className="eyebrow">Offre {SITE.produit}</p>
-            <h1>{SITE.titre}</h1>
-            <p className="hero__lead">{SITE.accroche}</p>
-            <a href="#offres" className="btn btn--primary btn--lg">
-              Voir les offres <span aria-hidden>↓</span>
-            </a>
-            <ul className="hero__points">
-              <li>✓ Paiement sécurisé</li>
-              <li>✓ Livraison rapide</li>
-              <li>✓ Satisfait ou remboursé</li>
-            </ul>
+        <section className="hero-x">
+          <FondLumineux halo />
+          <div className="hero-x__cercle">
+            <div className="hero-x__contenu">
+              <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
+                <span className="pilule__point" aria-hidden />
+                {SITE.produit} · livré sous {SITE.delai}
+              </p>
+              <h1 className="apparition" style={{ "--d": "0.45s" } as React.CSSProperties}>
+                {SITE.titre}
+              </h1>
+              <p className="hero-x__accroche apparition" style={{ "--d": "0.6s" } as React.CSSProperties}>
+                {SITE.accroche}
+              </p>
+              <div className="apparition" style={{ "--d": "0.75s" } as React.CSSProperties}>
+                <Link href="/commencer" className="btn btn--primary btn--lumiere">
+                  Commencer mon projet <span aria-hidden>→</span>
+                </Link>
+              </div>
+              <ul className="hero-x__garanties apparition" style={{ "--d": "0.9s" } as React.CSSProperties}>
+                <li>✓ Paiement sécurisé</li>
+                <li>✓ Livré sous {SITE.delai}</li>
+                <li>✓ Satisfait ou remboursé</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* OFFRES */}
-        <section id="offres" className="section">
+        {/* CE QUE TU REÇOIS */}
+        <section id="ce-que-tu-recois" className="section-x">
           <div className="container">
-            <h2 className="section__title">Choisissez votre formule</h2>
-            <p className="section__sub">Un prix fixe, sans abonnement ni surprise.</p>
+            <span className="etiquette revele">Ton SaaS clé en main</span>
+            <h2 className="titre-x revele">Tout ce qu'il faut pour vendre en ligne</h2>
+            <p className="sous-titre-x revele">
+              Un SaaS, c'est un logiciel en ligne que tes clients utilisent et paient depuis leur
+              navigateur. On le construit pour toi, de A à Z, et on te le livre prêt à l'emploi.
+            </p>
+            <div className="grille-3">
+              {AVANTAGES.map((a, i) => (
+                <article key={a.titre} className="carte-verre revele" style={{ "--d": `${(i % 3) * 0.08}s` } as React.CSSProperties}>
+                  <span className="icone-lumiere" aria-hidden>{a.icone}</span>
+                  <h3>{a.titre}</h3>
+                  <p>{a.texte}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <div className="offres">
-              {OFFRES.map((offre) => (
-                <article
-                  key={offre.id}
-                  className={`carte${offre.populaire ? " carte--populaire" : ""}`}
-                >
-                  {offre.populaire && <span className="badge">La plus populaire</span>}
-                  <h3 className="carte__nom">{offre.nom}</h3>
-                  <p className="carte__desc">{offre.description}</p>
-                  <p className="carte__prix">
-                    {formatPrix(offre.prix)}
-                    <span> TTC</span>
-                  </p>
-                  <ul className="carte__liste">
-                    {offre.inclutPrecedente && (
-                      <li className="carte__inclut">{offre.inclutPrecedente}, plus :</li>
-                    )}
-                    {offre.fonctionnalites.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={`/commande?offre=${offre.id}`}
-                    className={`btn btn--block ${offre.populaire ? "btn--primary" : "btn--outline"}`}
-                  >
-                    Choisir cette offre
-                  </Link>
+        {/* CHIFFRES CLÉS */}
+        <section className="section-x section-x--bande">
+          <div className="container chiffres">
+            {[
+              ["24 h", "délai de livraison"],
+              ["5", "questions pour cerner ton projet"],
+              ["100 %", "paiement sécurisé Stripe"],
+              ["14 j", "satisfait ou remboursé"],
+            ].map(([valeur, label], i) => (
+              <div key={label} className="revele" style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}>
+                <p className="chiffre__valeur">{valeur}</p>
+                <p className="chiffre__label">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* COMMENT ÇA MARCHE */}
+        <section id="comment" className="section-x">
+          <div className="container">
+            <span className="etiquette revele">Comment ça marche</span>
+            <h2 className="titre-x revele">De ton idée à ton SaaS en 4 étapes</h2>
+            <p className="sous-titre-x revele">
+              Pas de devis interminable : tu réponds à quelques questions, on te conseille, et on
+              livre.
+            </p>
+            <ol className="chemin">
+              {CHEMIN.map((etape, i) => (
+                <li key={etape.titre} className="revele" style={{ "--d": `${i * 0.1}s` } as React.CSSProperties}>
+                  <span className="chemin__num">{i + 1}</span>
+                  <h3>{etape.titre}</h3>
+                  <p>{etape.texte}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* SÉCURITÉ */}
+        <section id="securite" className="section-x">
+          <div className="container">
+            <span className="etiquette revele">Sécurité & sérénité</span>
+            <h2 className="titre-x revele">Tu commandes en toute confiance</h2>
+            <p className="sous-titre-x revele">
+              Paiement protégé, données privées, suivi en temps réel : tu sais toujours où en est
+              ton projet.
+            </p>
+            <div className="grille-2">
+              {SECURITE.map((s, i) => (
+                <article key={s.titre} className="carte-verre securite revele" style={{ "--d": `${(i % 2) * 0.08}s` } as React.CSSProperties}>
+                  <span className="icone-lumiere" aria-hidden>{ICONES_SECURITE[i] ?? "✓"}</span>
+                  <div>
+                    <h3>{s.titre}</h3>
+                    <p>{s.texte}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -72,10 +125,11 @@ export default function LandingPage() {
         </section>
 
         {/* FAQ */}
-        <section className="section section--alt">
+        <section id="faq" className="section-x">
           <div className="container container--narrow">
-            <h2 className="section__title">Questions fréquentes</h2>
-            <div className="faq">
+            <span className="etiquette revele">FAQ</span>
+            <h2 className="titre-x revele">Questions fréquentes</h2>
+            <div className="faq revele">
               {FAQ.map((item) => (
                 <details key={item.question}>
                   <summary>{item.question}</summary>
@@ -83,13 +137,7 @@ export default function LandingPage() {
                 </details>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* GARANTIE */}
-        <section className="section">
-          <div className="container container--narrow">
-            <div className="garantie">
+            <div className="garantie revele" style={{ marginTop: 40 }}>
               <div className="garantie__icone" aria-hidden>🛡️</div>
               <div>
                 <h2>{GARANTIE.titre}</h2>
@@ -98,14 +146,27 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+
+        {/* APPEL FINAL */}
+        <section className="cta-final">
+          <div className="container container--narrow">
+            <h2 className="revele">Prêt à lancer ton SaaS ?</h2>
+            <p className="revele">2 minutes de questions, une recommandation sur mesure, une livraison sous {SITE.delai}.</p>
+            <div className="revele">
+              <Link href="/commencer" className="btn btn--primary btn--lumiere">
+                Commencer mon projet <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="footer">
+      <footer className="footer-x">
         <div className="container">
           © {new Date().getFullYear()} {SITE.nom} · <Link href="/suivi">Suivre ma commande</Link> ·{" "}
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

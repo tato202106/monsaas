@@ -1,3 +1,4 @@
+import NavVerre from "@/components/NavVerre";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { marquerPayee } from "@/lib/db";
@@ -37,7 +38,9 @@ export default async function MerciPage({
   const code = commande?.code_suivi;
 
   return (
-    <main className="etape">
+    <div className="sombre">
+      <NavVerre liens={false} />
+      <main className="etape">
       <div className="etape__carte etape__carte--centre">
         <div className={`pastille ${paye ? "pastille--ok" : "pastille--attente"}`} aria-hidden>
           {paye ? "✓" : "…"}
@@ -45,9 +48,9 @@ export default async function MerciPage({
 
         {paye ? (
           <>
-            <h1>Merci pour votre commande !</h1>
+            <h1>Merci pour ta commande !</h1>
             <p className="lead">
-              Votre paiement de <strong>{formatPrix(session.amount_total ?? 0)}</strong> pour
+              Ton paiement de <strong>{formatPrix(session.amount_total ?? 0)}</strong> pour
               l'<strong>offre {offre?.nom}</strong> est confirmé.
             </p>
           </>
@@ -55,8 +58,8 @@ export default async function MerciPage({
           <>
             <h1>Paiement en cours de traitement</h1>
             <p className="lead">
-              Votre paiement pour l'<strong>offre {offre?.nom}</strong> est en cours de
-              validation. Vous recevrez une confirmation par e-mail dès qu'il sera finalisé.
+              Ton paiement pour l'<strong>offre {offre?.nom}</strong> est en cours de
+              validation. Tu recevras une confirmation par e-mail dès qu'il sera finalisé.
             </p>
           </>
         )}
@@ -77,7 +80,7 @@ export default async function MerciPage({
         {code && (
           <>
             <p className="mention">
-              Notez votre numéro de commande : il vous permet de suivre l'avancement à tout moment.
+              Note ton numéro de commande : il te permet de suivre l'avancement à tout moment.
             </p>
             <Link href={`/suivi?commande=${code}`} className="btn btn--primary btn--block">
               Suivre ma commande
@@ -91,5 +94,6 @@ export default async function MerciPage({
         <Link href="/" className="btn btn--ghost">Retour à l'accueil</Link>
       </div>
     </main>
+    </div>
   );
 }

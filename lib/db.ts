@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { env } from "./env";
 import { normaliserUrlSupabase } from "./supabase-config";
 import type { OffreId, Statut } from "./offres";
+import type { Reponses } from "./questionnaire";
 
 export type Commande = {
   id: string;
@@ -19,6 +20,9 @@ export type Commande = {
   etape_dates?: Record<string, string> | null;
   etape_updated_at?: string | null;
   message_client?: string | null;
+  // Questionnaire (supabase/migration-003-questionnaire.sql)
+  reponses?: Reponses | null;
+  offre_recommandee?: string | null;
 };
 
 let client: SupabaseClient | null = null;

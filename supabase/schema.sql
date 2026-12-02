@@ -16,7 +16,10 @@ create table if not exists public.commandes (
   etape              text not null default 'recue',
   etape_dates        jsonb not null default '{}'::jsonb,
   etape_updated_at   timestamptz,
-  message_client     text
+  message_client     text,
+  -- Questionnaire (5 questions) rempli avant la commande
+  reponses           jsonb,
+  offre_recommandee  text
 );
 
 create index if not exists commandes_created_at_idx on public.commandes (created_at desc);

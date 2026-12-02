@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { estAdmin } from "@/lib/auth";
 import { listerCommandes, lireFiltres } from "@/lib/commandes";
 import { STATUTS, getEtape, getOffre } from "@/lib/offres";
+import { libelleChoix } from "@/lib/questionnaire";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export async function GET(req: Request) {
   const commandes = await listerCommandes(lireFiltres(params));
 
   const lignes = [
-    ["Date", "N° commande", "E-mail", "Offre", "Prix (EUR)", "Paiement", "Date de paiement", "Avancement", "Message au client", "ID interne"],
+    ["Date", "N° commande", "E-mail", "Offre", "Prix (EUR)", "Paiement", "Date de paiement", "Avancement", "Message au client", "Offre conseillée", "Projet", "Cible", "Vente", "Style", "Style (précisions)", "Besoins", "ID interne"],
     ...commandes.map((c) => [
       new Date(c.created_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris" }),
       c.code_suivi ?? "",
@@ -32,6 +33,13 @@ export async function GET(req: Request) {
       c.paid_at ? new Date(c.paid_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) : "",
       c.statut === "paye" ? (getEtape(c.etape ?? "recue")?.nom ?? c.etape ?? "") : "",
       c.message_client ?? "",
+      getOffre(c.offre_recommandee)?.nom ?? "",
+      c.reponses?.projet ?? "",
+      c.reponses ? libelleChoix("cible", c.reponses.cible) : "",
+      c.reponses ? libelleChoix("vente", c.reponses.vente) : "",
+      c.reponses ? libelleChoix("style", c.reponses.style) : "",
+      c.reponses?.styleDetails ?? "",
+      c.reponses ? c.reponses.besoins.map((b) => libelleChoix("besoins", b)).join(", ") : "",
       c.id,
     ]),
   ];

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import Avancement from "@/components/Avancement";
+import ReponsesQuestionnaire from "@/components/ReponsesQuestionnaire";
 import { estAdmin } from "@/lib/auth";
 import { lireCommande } from "@/lib/commandes";
 import { siteUrl } from "@/lib/env";
@@ -65,6 +66,23 @@ export default async function CommandeAdminPage({ params }: { params: Promise<{ 
               </div>
             )}
           </dl>
+        </section>
+
+        <section className="panneau">
+          <h2>Réponses au questionnaire</h2>
+          {c.reponses ? (
+            <ReponsesQuestionnaire
+              reponses={c.reponses}
+              offreRecommandee={c.offre_recommandee}
+              offreChoisie={c.offre}
+            />
+          ) : (
+            <p className="texte-doux" style={{ margin: 0 }}>
+              {c.reponses === undefined
+                ? "Colonnes du questionnaire absentes : exécutez supabase/migration-003-questionnaire.sql dans Supabase."
+                : "Pas de questionnaire pour cette commande (commande passée directement depuis un lien d'offre)."}
+            </p>
+          )}
         </section>
 
         {suiviDispo && (
