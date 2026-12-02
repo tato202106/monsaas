@@ -715,8 +715,9 @@ body:has(.sombre) { background: #030409; }
 
 /* ---------- Questionnaire : fond « marbre liquide » flouté et animé ---------- */
 .fond-marbre { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #223247; }
-.fond-marbre__canvas, .fond-marbre__image {
-  position: absolute; inset: -6%; width: 112%; height: 112%;
+.fond-marbre__canvas, .fond-marbre__image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fond-marbre--flou .fond-marbre__canvas, .fond-marbre--flou .fond-marbre__image {
+  inset: -6%; width: 112%; height: 112%;
   filter: blur(18px) saturate(110%);
 }
 .fond-marbre__image {
@@ -733,3 +734,11 @@ body:has(.sombre) { background: #030409; }
 .page-marbre .parcours__carte--large { background: rgba(8, 10, 18, 0.66); }
 .page-marbre .nav-verre { background: rgba(6, 8, 14, 0.72); }
 @media (prefers-reduced-motion: reduce) { .fond-marbre__image { animation: none; } }
+
+/* Accueil : marbre NET et animé autour du cercle noir */
+.fond-marbre--section { position: absolute; z-index: -4; }
+.fond-marbre--net .fond-marbre__voile { background: radial-gradient(circle at center, transparent 40%, rgba(3, 4, 9, 0.22)); }
+/* Accueil : liseré lumineux sur le bord du cercle (sans rayons, pour voir le liquide frapper) */
+.hero-x__halo--lisere {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 24px 4px rgba(170, 190, 255, 0.45), 0 0 70px 14px rgba(110, 140, 255, 0.25);
+}

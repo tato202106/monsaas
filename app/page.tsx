@@ -1,5 +1,5 @@
 import Link from "next/link";
-import FondLumineux, { Rayons } from "@/components/FondLumineux";
+import FondMarbre from "@/components/FondMarbre";
 import NavVerre from "@/components/NavVerre";
 import Revelation from "@/components/Revelation";
 import { AVANTAGES, CHEMIN, FAQ, GARANTIE, PAIEMENT_PREMIUM, SECURITE, SITE } from "@/lib/offres";
@@ -15,10 +15,11 @@ export default function LandingPage() {
       <main>
         {/* HERO */}
         <section className="hero-x">
-          <FondLumineux rayons={false} />
-          {/* Scène : les rayons et le halo partagent exactement le centre du cercle noir */}
+          {/* Fond marbre liquide animé, net (le questionnaire utilise la version floutée) */}
+          <FondMarbre flou={false} plein={false} obstacle=".hero-x__cercle" />
+          {/* Scène : le liquide contourne le cercle noir (obstacle) ; liseré lumineux sur son bord */}
           <div className="hero-x__scene">
-            <Rayons halo />
+            <div className="hero-x__halo hero-x__halo--lisere" aria-hidden />
             <div className="hero-x__cercle">
             <div className="hero-x__contenu">
               <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
