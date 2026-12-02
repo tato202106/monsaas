@@ -1,5 +1,6 @@
 import Link from "next/link";
-import FondLumineux, { Rayons } from "@/components/FondLumineux";
+import { Rayons } from "@/components/FondLumineux";
+import FondMarbre from "@/components/FondMarbre";
 import NavVerre from "@/components/NavVerre";
 import Revelation from "@/components/Revelation";
 import { AVANTAGES, CHEMIN, FAQ, GARANTIE, PAIEMENT_PREMIUM, SECURITE, SITE } from "@/lib/offres";
@@ -8,14 +9,15 @@ const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
   return (
-    <div className="sombre">
+    <div className="sombre accueil-marbre">
+      {/* Arrière-plan de toute la page : marbre blanc / bleu marine, flouté et animé */}
+      <FondMarbre />
       <Revelation />
       <NavVerre />
 
       <main>
         {/* HERO */}
         <section className="hero-x">
-          <FondLumineux rayons={false} />
           {/* Scène : les rayons et le halo partagent exactement le centre du cercle noir */}
           <div className="hero-x__scene">
             <Rayons halo />

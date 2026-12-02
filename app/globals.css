@@ -750,3 +750,28 @@ body:has(.sombre) { background: #030409; }
 .comparaison { text-align: center; color: var(--texte-doux); font-size: 14px; margin: -14px auto 24px; max-width: 760px; }
 .recap__droite { text-align: right; }
 .recap__enfois { margin: 2px 0 0; font-size: 12px; color: var(--texte-doux); }
+
+/* ---------- Accueil : arrière-plan marbre flouté sur toute la page ---------- */
+.accueil-marbre { isolation: isolate; background: transparent; }
+.accueil-marbre .hero-x { background: transparent; }
+.accueil-marbre .fond-marbre__voile { background: radial-gradient(ellipse at 50% 40%, rgba(3, 4, 9, 0.35), rgba(3, 4, 9, 0.62)); }
+.accueil-marbre .section-x--bande { background: rgba(3, 4, 9, 0.35); }
+.accueil-marbre .carte-verre, .accueil-marbre .phare, .accueil-marbre .faq details, .accueil-marbre .garantie {
+  background: rgba(8, 10, 18, 0.62);
+  backdrop-filter: blur(14px);
+}
+.accueil-marbre .footer-x { background: rgba(3, 4, 9, 0.6); }
+/* Lisibilité du texte posé directement sur le marbre */
+.accueil-marbre .section-x > .container > .etiquette,
+.accueil-marbre .titre-x, .accueil-marbre .sous-titre-x,
+.accueil-marbre .chemin h3, .accueil-marbre .chemin p,
+.accueil-marbre .chiffre__valeur, .accueil-marbre .chiffre__label,
+.accueil-marbre .cta-final h2, .accueil-marbre .cta-final p {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 18px rgba(3, 4, 9, 0.9);
+}
+.accueil-marbre .sous-titre-x, .accueil-marbre .chemin p, .accueil-marbre .chiffre__label, .accueil-marbre .cta-final p { color: #d3d8e4; }
+.accueil-marbre .chiffre__valeur { text-shadow: none; filter: drop-shadow(0 0 14px rgba(3, 4, 9, 0.9)); }
+@media (max-width: 640px) {
+  .hero-x { --cercle: min(140vw, 600px); }
+  .hero-x__garanties { font-size: 12px; gap: 4px 12px; margin-top: 16px; }
+}
