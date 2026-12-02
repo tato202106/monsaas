@@ -22,6 +22,8 @@ export type Offre = {
   description: string;
   inclutPrecedente?: string; // ex. "Tout l'Essentiel"
   fonctionnalites: string[];
+  /** Fonctionnalité phare, mise en avant dans un encadré sur la carte de l'offre. */
+  vedette?: { titre: string; texte: string };
   populaire?: boolean;
 };
 
@@ -41,11 +43,12 @@ export const OFFRES: Offre[] = [
     id: "pro",
     nom: "Pro",
     prix: 39900,
-    description: "Pour lancer ton SaaS et encaisser tes premiers clients.",
+    description: "Pour lancer ton SaaS avec tes premiers utilisateurs.",
     inclutPrecedente: "Tout l'Essentiel",
     fonctionnalites: [
       "Inscription et connexion de tes clients",
-      "Paiement en ligne sécurisé (Stripe)",
+      "Espace membre pour tes utilisateurs",
+      "Tableau de bord administrateur",
     ],
     populaire: true,
   },
@@ -53,11 +56,16 @@ export const OFFRES: Offre[] = [
     id: "premium",
     nom: "Premium",
     prix: 59900,
-    description: "Pour un SaaS complet, prêt à grandir.",
+    description: "Pour un SaaS qui encaisse dès le premier jour.",
     inclutPrecedente: "Tout le Pro",
+    vedette: {
+      titre: "Ta plateforme de paiement installée",
+      texte:
+        "On crée et configure ton compte Stripe, on le branche à ton SaaS : abonnements, paiements uniques, factures automatiques. L'argent de tes clients arrive directement sur ton compte.",
+    },
     fonctionnalites: [
-      "Tableau de bord administrateur",
-      "E-mails automatiques (bienvenue, factures…)",
+      "Plateforme de paiement Stripe installée et configurée",
+      "E-mails automatiques (bienvenue, reçus…)",
       "1 mois de maintenance inclus",
     ],
   },
@@ -67,11 +75,26 @@ export const OFFRES: Offre[] = [
 export const AVANTAGES: { icone: string; titre: string; texte: string }[] = [
   { icone: "✦", titre: "Design sur mesure", texte: "Un design moderne, à ton image, pensé pour convertir tes visiteurs en clients." },
   { icone: "◎", titre: "Comptes clients", texte: "Tes utilisateurs s'inscrivent, se connectent et retrouvent leur espace." },
-  { icone: "€", titre: "Paiement en ligne", texte: "Abonnement ou paiement unique, encaissé directement sur ton compte Stripe." },
+  { icone: "€", titre: "Paiement en ligne", texte: "Avec l'offre Premium, on installe ta plateforme de paiement : tes clients paient, l'argent arrive sur ton compte." },
   { icone: "▦", titre: "Tableau de bord", texte: "Tu suis tes clients, tes ventes et ton activité depuis un seul écran." },
   { icone: "▲", titre: "Mise en ligne incluse", texte: "On s'occupe de la mise en ligne : ton SaaS est accessible dès la livraison." },
   { icone: "▢", titre: "Mobile & ordinateur", texte: "Parfaitement lisible et utilisable sur téléphone, tablette et ordinateur." },
 ];
+
+/** Section « fonctionnalité phare » de l'accueil (offre Premium). */
+export const PAIEMENT_PREMIUM = {
+  etiquette: "La fonctionnalité phare de l'offre Premium",
+  titre: "Ton SaaS encaisse dès le premier jour",
+  texte:
+    "Le plus dur, quand on lance un SaaS, c'est de mettre en place le paiement. Avec l'offre Premium, on s'en occupe entièrement : ta plateforme de paiement est installée, configurée et reliée à ton SaaS.",
+  points: [
+    "Création et configuration de ton compte Stripe",
+    "Abonnements mensuels ou annuels, paiements uniques, essais gratuits",
+    "Factures et reçus envoyés automatiquement à tes clients",
+    "Paiements sécurisés par carte bancaire, Apple Pay et Google Pay",
+    "L'argent de tes clients versé directement sur ton compte bancaire",
+  ],
+};
 
 /** Le chemin du client (section « Comment ça marche »). */
 export const CHEMIN: { titre: string; texte: string }[] = [
@@ -103,6 +126,11 @@ export const FAQ: { question: string; reponse: string }[] = [
     question: "Pourquoi un questionnaire avant de choisir l'offre ?",
     reponse:
       "Pour te conseiller la formule vraiment adaptée à ton projet, et pour que ton SaaS corresponde dès le départ à ce que tu imagines. Tu restes libre de choisir n'importe quelle offre.",
+  },
+  {
+    question: "Vous installez aussi le paiement de mon SaaS ?",
+    reponse:
+      "Oui, avec l'offre Premium : on crée et configure ta plateforme de paiement Stripe (abonnements, paiements uniques, factures automatiques) et on la branche à ton SaaS. L'argent de tes clients arrive directement sur ton compte, nous n'y touchons jamais.",
   },
   {
     question: "Le paiement est-il sécurisé ?",

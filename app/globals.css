@@ -393,7 +393,7 @@ body:has(.sombre) { background: #030409; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 7px 7px 7px 18px; border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(6, 8, 14, 0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(6, 8, 14, 0.55); backdrop-filter: blur(16px);
 }
 .nav-verre__logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: 0.18em; font-size: 13px; text-transform: uppercase; }
 .nav-verre__logo span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #fff; color: #000; font-size: 13px; letter-spacing: 0; }
@@ -533,12 +533,10 @@ body:has(.sombre) { background: #030409; }
 
 /* ---------- Parcours (/commencer) ---------- */
 .parcours { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 96px 16px 48px; display: flex; flex-direction: column; align-items: center; }
-.parcours .hero-x__rayons { --cercle: 900px; top: -10%; opacity: 0.35; }
-.parcours .hero-x__brume { opacity: 0.6; }
 .parcours__carte {
   width: 100%; max-width: 640px; padding: 34px; border-radius: 22px;
   background: rgba(10, 12, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--ombre);
+  backdrop-filter: blur(16px); box-shadow: var(--ombre);
 }
 .parcours__carte--large { max-width: 1120px; background: rgba(10, 12, 20, 0.6); }
 .parcours__progression { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; font-size: 13px; color: var(--texte-doux); }
@@ -625,3 +623,92 @@ body:has(.sombre) { background: #030409; }
   .hero-x { --cercle: clamp(600px, 82vmin, 800px); }
   .hero-x h1 { font-size: clamp(36px, 4.4vw, 60px); }
 }
+
+/* ---------- Cercle parfaitement concentrique avec les rayons ---------- */
+.hero-x { padding: 76px 0; }
+.hero-x__scene {
+  position: relative; width: var(--cercle); aspect-ratio: 1;
+  justify-self: start; margin-left: calc(50% - var(--cercle) / 2);
+}
+.hero-x__scene .hero-x__cercle { width: 100%; margin-left: 0; justify-self: auto; }
+@media (min-width: 641px) {
+  .hero-x { --cercle: clamp(580px, 78vmin, 800px); }
+}
+
+/* ---------- Parcours : même scène que l'accueil, floutée derrière la carte ---------- */
+.parcours__decor {
+  --cercle: clamp(420px, 84vmin, 840px);
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  display: grid; place-items: center; background: #000;
+}
+.parcours { justify-content: center; }
+.parcours__carte {
+  background: rgba(8, 10, 18, 0.5);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.parcours__carte--large { background: rgba(8, 10, 18, 0.45); }
+.parcours .carte { background: rgba(10, 12, 20, 0.72); }
+.parcours__decor .hero-x__halo { animation-duration: 9s; }
+
+/* Le décor ne doit pas occuper de place dans la grille (sinon le cercle est décalé) */
+.fond-lumineux { position: absolute; inset: 0; }
+@media (max-width: 640px) {
+  .hero-x { min-height: 100svh; padding: 76px 0 40px; }
+}
+
+/* ---------- Fonctionnalité phare (paiement installé, offre Premium) ---------- */
+.vedette {
+  margin: 0 0 18px; padding: 14px 16px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(169, 184, 255, 0.18), rgba(169, 184, 255, 0.04));
+  border: 1px solid rgba(169, 184, 255, 0.45);
+  box-shadow: 0 0 30px rgba(110, 140, 255, 0.2);
+}
+.vedette__titre { margin: 0 0 4px; font-weight: 800; font-size: 15px; color: var(--accent-fonce); }
+.vedette__texte { margin: 0; font-size: 13px; color: var(--texte-doux); line-height: 1.5; }
+.etape__carte .vedette { margin: 4px 0 16px; }
+
+.phare {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+  padding: 48px; border-radius: 28px; position: relative; overflow: hidden;
+  border: 1px solid rgba(169, 184, 255, 0.28);
+  background:
+    radial-gradient(60% 80% at 90% 50%, rgba(110, 140, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  box-shadow: 0 0 80px rgba(80, 110, 230, 0.15);
+}
+.phare h2 { font-size: clamp(28px, 3.8vw, 42px); font-weight: 800; letter-spacing: -0.03em; }
+.phare__texte > p { color: var(--texte-doux); font-size: 17px; }
+.phare ul { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 10px; }
+.phare__texte li { position: relative; padding-left: 30px; }
+.phare__texte li::before {
+  content: "✓"; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  background: rgba(169, 184, 255, 0.15); color: #dbe2ff; box-shadow: 0 0 12px rgba(130, 155, 255, 0.4);
+}
+.phare__visuel { display: grid; place-items: center; }
+.paiement-demo {
+  width: 100%; max-width: 340px; padding: 24px; border-radius: 20px;
+  background: rgba(6, 8, 14, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 60px rgba(110, 140, 255, 0.25);
+  animation: flotter 6s ease-in-out infinite;
+}
+@keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.paiement-demo__label { margin: 0; font-size: 13px; color: var(--ok); font-weight: 600; }
+.paiement-demo__montant { margin: 4px 0 2px; font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+.paiement-demo__detail { margin: 0 0 16px; color: var(--texte-doux); font-size: 13px; }
+.paiement-demo__barre { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 18px; }
+.paiement-demo__barre span { display: block; height: 100%; width: 72%; border-radius: 6px; background: linear-gradient(90deg, #7f95ff, #fff); box-shadow: 0 0 12px rgba(169, 184, 255, 0.8); }
+.paiement-demo__liste { margin: 0 !important; gap: 0 !important; }
+.paiement-demo__liste li { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; color: var(--texte-doux); }
+.paiement-demo__liste strong { color: var(--texte); }
+@media (max-width: 900px) {
+  .phare { grid-template-columns: 1fr; padding: 32px 22px; gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .paiement-demo { animation: none; } }
+
+/* Questionnaire : tout l'arrière-plan (cercle + rayons) est nettement flouté */
+.parcours__decor .hero-x__scene,
+.parcours__decor .fond-lumineux { filter: blur(16px) saturate(120%); }
+.parcours__decor .hero-x__scene { transform: scale(1.04); }

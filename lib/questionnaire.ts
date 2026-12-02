@@ -136,15 +136,18 @@ export function recommanderOffre(r: Reponses): { offre: OffreId; raisons: string
     raisons.push(raison);
   };
 
-  if (r.besoins.includes("admin")) monter(2, "Tu veux un tableau de bord pour tout gérer : il est inclus dans l'offre Premium.");
-  if (r.besoins.includes("emails")) monter(2, "Les e-mails automatiques (bienvenue, factures…) font partie de l'offre Premium.");
   if (r.besoins.includes("paiement") || ["abonnement", "unique", "freemium"].includes(r.vente)) {
-    monter(1, "Tu veux encaisser tes clients en ligne : le paiement sécurisé Stripe est inclus dès l'offre Pro.");
+    monter(
+      2,
+      "Tu veux encaisser tes clients en ligne : avec Premium, on installe et configure ta plateforme de paiement (abonnements, factures…) et l'argent arrive directement sur ton compte.",
+    );
   }
-  if (r.besoins.includes("comptes") || r.vente === "abonnement" || r.vente === "freemium") {
+  if (r.besoins.includes("emails")) monter(2, "Les e-mails automatiques (bienvenue, reçus…) font partie de l'offre Premium.");
+  if (r.besoins.includes("admin")) monter(1, "Tu veux un tableau de bord pour tout gérer : il est inclus dès l'offre Pro.");
+  if (r.besoins.includes("comptes") || r.vente === "freemium") {
     monter(1, "Tes clients auront besoin d'un compte pour se connecter : c'est inclus dès l'offre Pro.");
   }
-  if (r.cible === "b2b" && niveau === 2) {
+  if (r.cible === "b2b" && niveau >= 1 && r.besoins.includes("admin")) {
     raisons.push("Pour une clientèle professionnelle, le tableau de bord t'aide à suivre chaque compte client.");
   }
   if (r.besoins.includes("conseil") && raisons.length === 0) {

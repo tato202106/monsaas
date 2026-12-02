@@ -1,8 +1,8 @@
 import Link from "next/link";
-import FondLumineux from "@/components/FondLumineux";
+import FondLumineux, { Rayons } from "@/components/FondLumineux";
 import NavVerre from "@/components/NavVerre";
 import Revelation from "@/components/Revelation";
-import { AVANTAGES, CHEMIN, FAQ, GARANTIE, SECURITE, SITE } from "@/lib/offres";
+import { AVANTAGES, CHEMIN, FAQ, GARANTIE, PAIEMENT_PREMIUM, SECURITE, SITE } from "@/lib/offres";
 
 const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
@@ -15,8 +15,11 @@ export default function LandingPage() {
       <main>
         {/* HERO */}
         <section className="hero-x">
-          <FondLumineux halo />
-          <div className="hero-x__cercle">
+          <FondLumineux rayons={false} />
+          {/* Scène : les rayons et le halo partagent exactement le centre du cercle noir */}
+          <div className="hero-x__scene">
+            <Rayons halo />
+            <div className="hero-x__cercle">
             <div className="hero-x__contenu">
               <p className="pilule apparition" style={{ "--d": "0.3s" } as React.CSSProperties}>
                 <span className="pilule__point" aria-hidden />
@@ -40,6 +43,7 @@ export default function LandingPage() {
               </ul>
             </div>
           </div>
+          </div>
         </section>
 
         {/* CE QUE TU REÇOIS */}
@@ -59,6 +63,40 @@ export default function LandingPage() {
                   <p>{a.texte}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FONCTIONNALITÉ PHARE : PAIEMENT INSTALLÉ (PREMIUM) */}
+        <section id="paiement" className="section-x">
+          <div className="container">
+            <div className="phare revele">
+              <div className="phare__texte">
+                <span className="etiquette" style={{ textAlign: "left" }}>{PAIEMENT_PREMIUM.etiquette}</span>
+                <h2>{PAIEMENT_PREMIUM.titre}</h2>
+                <p>{PAIEMENT_PREMIUM.texte}</p>
+                <ul>
+                  {PAIEMENT_PREMIUM.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <Link href="/commencer" className="btn btn--primary btn--lumiere">
+                  Je veux encaisser dès le lancement <span aria-hidden>→</span>
+                </Link>
+              </div>
+              <div className="phare__visuel" aria-hidden>
+                <div className="paiement-demo">
+                  <p className="paiement-demo__label">Paiement reçu</p>
+                  <p className="paiement-demo__montant">+ 49,00 €</p>
+                  <p className="paiement-demo__detail">Abonnement mensuel · Carte •••• 4242</p>
+                  <div className="paiement-demo__barre"><span /></div>
+                  <ul className="paiement-demo__liste">
+                    <li><span>Abonnement Pro</span><strong>29,00 €</strong></li>
+                    <li><span>Abonnement Équipe</span><strong>99,00 €</strong></li>
+                    <li><span>Facture envoyée</span><strong>✓</strong></li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getOffre, formatPrix, SITE } from "@/lib/offres";
 import CommandeForm from "./CommandeForm";
+import Vedette from "@/components/Vedette";
 
 export const metadata = { title: `Ta commande — ${SITE.nom}` };
 
@@ -41,6 +42,8 @@ export default async function CommandePage({
           </div>
           <p className="recap__prix">{formatPrix(offre.prix)}</p>
         </div>
+
+        <Vedette offre={offre} />
 
         <ul className="recap__liste">
           {offre.inclutPrecedente && <li>{offre.inclutPrecedente}</li>}

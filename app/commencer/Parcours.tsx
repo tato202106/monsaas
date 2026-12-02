@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Vedette from "@/components/Vedette";
 import { emailValide } from "@/lib/email";
 import { OFFRES, formatPrix, getOffre, type OffreId } from "@/lib/offres";
 import {
@@ -204,6 +205,7 @@ export default function Parcours({ annule }: { annule: boolean }) {
                   {formatPrix(offre.prix)}
                   <span> TTC</span>
                 </p>
+                <Vedette offre={offre} />
                 <ul className="carte__liste">
                   {offre.inclutPrecedente && <li className="carte__inclut">{offre.inclutPrecedente}, plus :</li>}
                   {offre.fonctionnalites.map((f) => (
