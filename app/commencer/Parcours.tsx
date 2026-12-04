@@ -14,7 +14,7 @@ import {
   type Reponses,
 } from "@/lib/questionnaire";
 
-const CLE = "parcours-saas-v1";
+const CLE = "parcours-saas-v2"; // v2 : questionnaire en 3 questions
 const ETAPE_OFFRES = NB_QUESTIONS + 1;
 
 type Etat = { etape: number; email: string; reponses: Reponses };
@@ -146,7 +146,7 @@ export default function Parcours({ annule }: { annule: boolean }) {
     </div>
   );
 
-  const options = (nom: "cible" | "vente" | "style", choix: Choix[], colonnes = false) => (
+  const options = (nom: "style", choix: Choix[], colonnes = false) => (
     <div className={`options${colonnes ? " options--2" : ""}`} role="radiogroup">
       {choix.map((c) => (
         <label key={c.valeur} className="option">
@@ -296,26 +296,6 @@ export default function Parcours({ annule }: { annule: boolean }) {
 
         {etape === 2 && (
           <>
-            <h1>{QUESTIONS.cible.titre}</h1>
-            <p className="parcours__aide">B2B, B2C ou les deux : ça change la façon de présenter ton SaaS.</p>
-            {options("cible", QUESTIONS.cible.choix)}
-            {messageErreur}
-            {boutons()}
-          </>
-        )}
-
-        {etape === 3 && (
-          <>
-            <h1>{QUESTIONS.vente.titre}</h1>
-            <p className="parcours__aide">Pas d'inquiétude, tu pourras changer d'avis plus tard.</p>
-            {options("vente", QUESTIONS.vente.choix, true)}
-            {messageErreur}
-            {boutons()}
-          </>
-        )}
-
-        {etape === 4 && (
-          <>
             <h1>{QUESTIONS.style.titre}</h1>
             <p className="parcours__aide">On s'en inspire pour le design de ton SaaS.</p>
             {options("style", QUESTIONS.style.choix, true)}
@@ -334,7 +314,7 @@ export default function Parcours({ annule }: { annule: boolean }) {
           </>
         )}
 
-        {etape === 5 && (
+        {etape === 3 && (
           <>
             <h1>{QUESTIONS.besoins.titre}</h1>
             <p className="parcours__aide">{QUESTIONS.besoins.aide}</p>

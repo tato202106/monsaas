@@ -1,6 +1,10 @@
 /**
- * ✏️  Questionnaire (5 questions) et règle de recommandation d'offre.
+ * ✏️  Questionnaire (3 questions) et règle de recommandation d'offre.
  * Fichier partagé entre le navigateur et le serveur.
+ *
+ * Ordre des questions : 1. projet  →  2. style  →  3. besoins.
+ * « cible » et « vente » ne sont plus posées : elles restent définies ici
+ * uniquement pour afficher les réponses des anciennes commandes dans l'admin.
  */
 import type { OffreId } from "./offres";
 
@@ -13,8 +17,9 @@ export const QUESTIONS = {
     aide: "Décris-la en quelques phrases : à quoi il sert, quel problème il règle.",
     placeholder: "Ex. : une appli qui permet aux restaurants de gérer leurs réservations en ligne.",
   },
+  // Ancienne question (plus posée)
   cible: {
-    numero: 2,
+    numero: 0,
     titre: "À qui veux-tu vendre ?",
     choix: [
       { valeur: "b2b", libelle: "Aux entreprises", aide: "B2B — professionnels, commerces, indépendants" },
@@ -22,8 +27,9 @@ export const QUESTIONS = {
       { valeur: "les_deux", libelle: "Aux deux", aide: "Entreprises et particuliers" },
     ] as Choix[],
   },
+  // Ancienne question (plus posée)
   vente: {
-    numero: 3,
+    numero: 0,
     titre: "Comment aimerais-tu vendre ?",
     choix: [
       { valeur: "abonnement", libelle: "Abonnement", aide: "Tes clients paient chaque mois ou chaque année" },
@@ -33,7 +39,7 @@ export const QUESTIONS = {
     ] as Choix[],
   },
   style: {
-    numero: 4,
+    numero: 2,
     titre: "Quel style visuel imagines-tu ?",
     choix: [
       { valeur: "sombre", libelle: "Sombre & tech", aide: "Fond noir, effets lumineux, ambiance futuriste" },
@@ -44,7 +50,7 @@ export const QUESTIONS = {
     placeholderDetails: "Facultatif : tes couleurs, ton logo, des sites qui t'inspirent…",
   },
   besoins: {
-    numero: 5,
+    numero: 3,
     titre: "De quoi as-tu besoin au lancement ?",
     aide: "Plusieurs choix possibles.",
     choix: [
@@ -58,7 +64,7 @@ export const QUESTIONS = {
   },
 };
 
-export const NB_QUESTIONS = 5;
+export const NB_QUESTIONS = 3;
 
 export type Reponses = {
   projet: string;
@@ -91,12 +97,8 @@ export function erreurQuestion(numero: number, r: Reponses): string | null {
     case 1:
       return r.projet.trim().length < 10 ? "Décris ton idée en quelques mots (10 caractères minimum)." : null;
     case 2:
-      return valeurs(QUESTIONS.cible.choix).includes(r.cible) ? null : "Choisis une réponse.";
-    case 3:
-      return valeurs(QUESTIONS.vente.choix).includes(r.vente) ? null : "Choisis une réponse.";
-    case 4:
       return valeurs(QUESTIONS.style.choix).includes(r.style) ? null : "Choisis un style.";
-    case 5:
+    case 3:
       return r.besoins.length > 0 ? null : "Choisis au moins une réponse.";
     default:
       return null;

@@ -926,3 +926,50 @@ body:has(.sombre) { background: #030409; }
   .en-fois { padding: 26px 18px; }
   .en-fois__visuel { padding: 18px; }
 }
+
+/* ---------- Section « Pourquoi MonSaas ? » (components/PourquoiMonSaas.tsx) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.pourquoi__tableau table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.pourquoi__tableau th, .pourquoi__tableau td { padding: 18px 20px; text-align: left; vertical-align: middle; }
+.pourquoi__tableau thead th { font-size: 18px; font-weight: 700; color: #cfd5e3; vertical-align: bottom; padding-top: 22px; }
+.pourquoi__tableau tbody th { font-weight: 600; color: #cfd5e3; width: 22%; }
+.pourquoi__tableau tbody th, .pourquoi__tableau tbody td { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.pourquoi__tableau td { color: #b4bccd; }
+.pourquoi__tableau .pourquoi__vide { color: #6f788b; }
+.pourquoi__tableau .pourquoi__nous {
+  width: 28%; color: #fff; font-weight: 700;
+  background: rgba(169, 184, 255, 0.12);
+  border-left: 1px solid rgba(169, 184, 255, 0.55); border-right: 1px solid rgba(169, 184, 255, 0.55);
+}
+.pourquoi__tableau tbody .pourquoi__nous { border-top-color: rgba(169, 184, 255, 0.2); }
+.pourquoi__tableau thead .pourquoi__nous { border-top: 1px solid rgba(169, 184, 255, 0.55); border-radius: 18px 18px 0 0; }
+.pourquoi__tableau tbody tr:last-child .pourquoi__nous { border-bottom: 1px solid rgba(169, 184, 255, 0.55); border-radius: 0 0 18px 18px; }
+.pourquoi__badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px; background: #a9b8ff; color: #05060a;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pourquoi__tableau .pourquoi__badge { margin-bottom: 8px; }
+.pourquoi__nom { display: block; font-size: 20px; font-weight: 800; color: #fff; }
+.pourquoi__action { display: flex; justify-content: center; margin-top: 44px; }
+
+/* Téléphone : cartes à la place du tableau */
+.pourquoi__mobile { display: none; }
+.pourquoi__carte { padding: 18px; border-radius: 16px; background: rgba(6, 8, 14, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); }
+.pourquoi__carte + .pourquoi__carte { margin-top: 12px; }
+.pourquoi__carte--nous { padding: 20px; background: rgba(28, 36, 82, 0.75); border-color: rgba(169, 184, 255, 0.55); box-shadow: 0 0 40px rgba(110, 140, 255, 0.18); }
+.pourquoi__carte-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pourquoi__carte-tete .pourquoi__nom { display: inline; }
+.pourquoi__carte dl { margin: 0; }
+.pourquoi__carte dl > div { padding: 11px 0; border-top: 1px solid rgba(169, 184, 255, 0.2); }
+.pourquoi__carte dl > div:last-child { padding-bottom: 0; }
+.pourquoi__carte dt { font-size: 12px; color: #b4bccd; text-transform: uppercase; letter-spacing: 0.06em; }
+.pourquoi__carte dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #fff; }
+.pourquoi__compare { margin: 28px 0 12px; font-size: 13px; font-weight: 700; color: #9aa3b5; text-transform: uppercase; letter-spacing: 0.1em; }
+.pourquoi__carte-titre { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: #cfd5e3; }
+.pourquoi__carte ul { margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.5; color: #b4bccd; display: grid; gap: 4px; }
+@media (max-width: 760px) {
+  .pourquoi__tableau { display: none; }
+  .pourquoi__mobile { display: block; }
+  .pourquoi__action .btn { width: 100%; justify-content: center; }
+}
+.pourquoi__tableau { padding: 6px 18px 18px; border-radius: 22px; background: rgba(6, 8, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); }

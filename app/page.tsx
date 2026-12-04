@@ -1,6 +1,7 @@
 import Link from "next/link";
 import FondMarbre from "@/components/FondMarbre";
 import NavVerre from "@/components/NavVerre";
+import PourquoiMonSaas from "@/components/PourquoiMonSaas";
 import Revelation from "@/components/Revelation";
 import { AVANTAGES, CHEMIN, FAQ, GARANTIE, OFFRES, PAIEMENT_PREMIUM, SECURITE, SITE, formatPrix } from "@/lib/offres";
 
@@ -179,7 +180,7 @@ export default function LandingPage() {
           <div className="container chiffres">
             {[
               ["24 h", "délai de livraison"],
-              enFois > 1 ? [`${enFois}×`, "payable sans frais"] : ["5", "questions pour cerner ton projet"],
+              enFois > 1 ? [`${enFois}×`, "payable sans frais"] : ["3", "questions pour cerner ton projet"],
               ["100 %", "paiement sécurisé Stripe"],
               ["14 j", "satisfait ou remboursé"],
             ].map(([valeur, label], i) => (
@@ -235,6 +236,9 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* POURQUOI MONSAAS (textes modifiables dans components/PourquoiMonSaas.tsx) */}
+        <PourquoiMonSaas />
+
         {/* FAQ */}
         <section id="faq" className="section-x">
           <div className="container container--narrow">
@@ -263,7 +267,7 @@ export default function LandingPage() {
           <div className="container container--narrow">
             <h2 className="revele">Prêt à lancer ton SaaS ?</h2>
             <p className="revele">
-              2 minutes de questions, une recommandation sur mesure, une livraison sous {SITE.delai}
+              1 minute de questions, une recommandation sur mesure, une livraison sous {SITE.delai}
               {enFois > 1 ? ` — et payable en ${enFois}× sans frais.` : "."}
             </p>
             <div className="revele">

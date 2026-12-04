@@ -3,7 +3,7 @@
 Next.js 16 (App Router) · Supabase (Postgres) · Stripe Checkout · déploiement Vercel.
 
 ```
-Landing animée (/)  →  /commencer : e-mail → 5 questions → offre conseillée + 3 offres
+Landing animée (/)  →  /commencer : e-mail → 3 questions → offre conseillée + 3 offres
         →  Stripe Checkout  →  Merci (/merci, n° de commande)  →  Suivi (/suivi)
 Admin : /admin — commandes, réponses au questionnaire, avancement, export CSV, /admin/configuration
 ```
@@ -13,8 +13,8 @@ abandonnée reste « en attente de paiement » : son e-mail est visible dans `/a
 
 ## Le questionnaire
 
-5 questions avant de proposer les offres : l'idée de SaaS, la cible (B2B / B2C), la façon de
-vendre, le style visuel imaginé, les besoins au lancement. Selon les réponses, une offre est
+3 questions avant de proposer les offres : l'idée de SaaS, le style visuel imaginé et les
+besoins au lancement. Selon les réponses, une offre est
 **conseillée** (badge « Recommandée pour toi ») mais les 3 restent proposées.
 L'e-mail et les réponses ne sont enregistrés **que si le client choisit une offre** ; vous les
 retrouvez dans `/admin` → **Gérer** (et dans l'export CSV). Questions et règle de

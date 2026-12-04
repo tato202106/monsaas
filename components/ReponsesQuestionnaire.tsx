@@ -27,28 +27,33 @@ export default function ReponsesQuestionnaire({
           <dd>{reponses.projet}</dd>
         </div>
         <div>
-          <dt>2. {QUESTIONS.cible.titre}</dt>
-          <dd>{libelleChoix("cible", reponses.cible)}</dd>
-        </div>
-        <div>
-          <dt>3. {QUESTIONS.vente.titre}</dt>
-          <dd>{libelleChoix("vente", reponses.vente)}</dd>
-        </div>
-        <div>
-          <dt>4. {QUESTIONS.style.titre}</dt>
+          <dt>2. {QUESTIONS.style.titre}</dt>
           <dd>
             {libelleChoix("style", reponses.style)}
             {reponses.styleDetails && <>{"\n"}« {reponses.styleDetails} »</>}
           </dd>
         </div>
         <div>
-          <dt>5. {QUESTIONS.besoins.titre}</dt>
+          <dt>3. {QUESTIONS.besoins.titre}</dt>
           <dd>
             {reponses.besoins.map((b) => (
               <span key={b} className="tag">{libelleChoix("besoins", b)}</span>
             ))}
           </dd>
         </div>
+        {/* Anciennes questions : affichées seulement pour les commandes passées avant le questionnaire en 3 questions */}
+        {reponses.cible && (
+          <div>
+            <dt>{QUESTIONS.cible.titre}</dt>
+            <dd>{libelleChoix("cible", reponses.cible)}</dd>
+          </div>
+        )}
+        {reponses.vente && (
+          <div>
+            <dt>{QUESTIONS.vente.titre}</dt>
+            <dd>{libelleChoix("vente", reponses.vente)}</dd>
+          </div>
+        )}
       </dl>
     </>
   );

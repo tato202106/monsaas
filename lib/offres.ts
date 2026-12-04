@@ -110,7 +110,7 @@ export const PAIEMENT_PREMIUM = {
 /** Le chemin du client (section « Comment ça marche »). */
 export const CHEMIN: { titre: string; texte: string }[] = [
   { titre: "Tu laisses ton e-mail", texte: "Pour qu'on puisse t'envoyer ton SaaS une fois prêt." },
-  { titre: "Tu réponds à 5 questions", texte: "Ta cible, ta façon de vendre, le style que tu imagines. 2 minutes chrono." },
+  { titre: "Tu réponds à 3 questions", texte: "Ton idée, le style que tu imagines et ce dont tu as besoin. 1 minute chrono." },
   { titre: "On te conseille la bonne offre", texte: "Selon tes réponses, on te recommande la formule adaptée. Tu restes libre de choisir." },
   { titre: "Tu paies, on livre sous 24 h", texte: "Paiement sécurisé, puis ton SaaS t'est livré par e-mail sous 24 heures." },
 ];
