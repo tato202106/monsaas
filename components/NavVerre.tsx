@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/offres";
+import MenuMobile from "@/components/MenuMobile";
 
 export default function NavVerre({ liens = true }: { liens?: boolean }) {
   return (
@@ -18,6 +19,7 @@ export default function NavVerre({ liens = true }: { liens?: boolean }) {
       )}
       <div className="nav-verre__droite">
         <Link href="/suivi" className="nav-verre__suivi">Suivre ma commande</Link>
+        {liens && <MenuMobile />}
         <Link href="/commencer" className="btn btn--primary">Commencer</Link>
       </div>
     </header>
