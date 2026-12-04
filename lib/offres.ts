@@ -4,7 +4,7 @@
  */
 
 export const SITE = {
-  nom: "Studio Web",
+  nom: "MonSaas",
   produit: "SaaS clé en main",
   delai: "24 heures",
   titre: "Commande ton SaaS clé en main.",
@@ -12,7 +12,7 @@ export const SITE = {
     "Tu as une idée ? On conçoit, on développe et on met en ligne ton SaaS : design, comptes clients, paiement en ligne. Livré sous 24 heures, prêt à vendre.",
   /** Version courte de l'accroche, affichée sur téléphone. */
   accrocheCourte: "On conçoit, on développe et on met en ligne ton SaaS. Livré sous 24 h, prêt à vendre.",
-  contactEmail: "contact@exemple.fr",
+  contactEmail: "tato202106@gmail.com",
   /**
    * Mention affichée à côté des prix.
    * Auto-entrepreneur sans TVA : remplacez par "TVA non applicable, art. 293 B du CGI".
