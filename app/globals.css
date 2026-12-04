@@ -875,3 +875,53 @@ body:has(.sombre) { background: #030409; }
   .nav-verre__logo { letter-spacing: 0.1em; font-size: 12px; gap: 8px; }
   .nav-verre .btn { padding: 8px 12px; font-size: 13px; }
 }
+
+/* ---------- Paiement en plusieurs fois (mise en avant) ---------- */
+.hero-x__garanties .garantie-forte {
+  padding: 3px 11px; border-radius: 999px; color: #fff; font-weight: 600;
+  border: 1px solid rgba(169, 184, 255, 0.55); background: rgba(169, 184, 255, 0.16);
+  box-shadow: 0 0 18px rgba(130, 155, 255, 0.35);
+}
+.en-fois {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+  padding: 44px; border-radius: 24px;
+  background: linear-gradient(135deg, rgba(169, 184, 255, 0.12), rgba(169, 184, 255, 0.02));
+  border: 1px solid rgba(169, 184, 255, 0.3);
+  box-shadow: 0 0 60px rgba(110, 140, 255, 0.12);
+}
+.en-fois__texte h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
+.en-fois__texte > p { color: var(--texte-doux); font-size: 17px; margin: 0 0 18px; }
+.en-fois__texte strong { color: #fff; }
+.en-fois__texte ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+.en-fois__texte li { position: relative; padding-left: 26px; color: rgba(235, 238, 250, 0.85); }
+.en-fois__texte li::before { content: "✓"; position: absolute; left: 0; color: #a9b8ff; font-weight: 800; }
+.en-fois__mention { margin: 14px 0 0; font-size: 13px; color: var(--texte-doux); }
+.en-fois__visuel {
+  padding: 26px; border-radius: 20px; background: rgba(6, 8, 14, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.en-fois__exemple { margin: 0 0 18px; font-size: 14px; color: var(--texte-doux); }
+.en-fois__exemple strong { color: #fff; }
+.en-fois__echeances { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.en-fois__echeances li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px;
+  padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.en-fois__echeances li:first-child { border-color: rgba(169, 184, 255, 0.5); background: rgba(169, 184, 255, 0.1); }
+.en-fois__quand { font-size: 14px; color: rgba(235, 238, 250, 0.8); }
+.en-fois__montant { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.en-fois__barre { grid-column: 1 / -1; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.en-fois__barre span { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #7f95ff, #fff); box-shadow: 0 0 10px rgba(169, 184, 255, 0.7); }
+.en-fois__total {
+  display: flex; justify-content: space-between; margin: 16px 0 0; padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; color: var(--texte-doux);
+}
+.en-fois__total strong { color: #86efac; }
+@media (max-width: 900px) {
+  .en-fois { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
+}
+@media (max-width: 640px) {
+  .en-fois { padding: 26px 18px; }
+  .en-fois__visuel { padding: 18px; }
+}

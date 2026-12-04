@@ -2,15 +2,19 @@ import Link from "next/link";
 import FondMarbre from "@/components/FondMarbre";
 import NavVerre from "@/components/NavVerre";
 import Revelation from "@/components/Revelation";
-import { AVANTAGES, CHEMIN, FAQ, GARANTIE, PAIEMENT_PREMIUM, SECURITE, SITE } from "@/lib/offres";
+import { AVANTAGES, CHEMIN, FAQ, GARANTIE, OFFRES, PAIEMENT_PREMIUM, SECURITE, SITE, formatPrix } from "@/lib/offres";
 
 const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
+  const enFois = SITE.paiementEnFois;
+  // Exemple d'échéancier : la première offre dont le prix se divise exactement (ex. 549 € → 3 × 183 €)
+  const exempleEnFois = enFois > 1 ? OFFRES.find((o) => o.prix % (enFois * 100) === 0) : undefined;
+
   const garanties = (
     <>
       <li>✓ Paiement sécurisé</li>
-      {SITE.paiementEnFois > 1 && <li>✓ Payable en {SITE.paiementEnFois}× sans frais</li>}
+      {enFois > 1 && <li className="garantie-forte">✓ Payable en {enFois}× sans frais</li>}
       <li>✓ Livré sous {SITE.delai}</li>
       <li>✓ Satisfait ou remboursé</li>
     </>
@@ -120,12 +124,62 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* PAIEMENT EN PLUSIEURS FOIS */}
+        {enFois > 1 && (
+          <section id="en-plusieurs-fois" className="section-x">
+            <div className="container">
+              <div className="en-fois revele">
+                <div className="en-fois__texte">
+                  <span className="etiquette" style={{ textAlign: "left" }}>Paiement en {enFois} fois</span>
+                  <h2>Lance ton SaaS sans vider ta trésorerie</h2>
+                  <p>
+                    Règle ton SaaS en {enFois} mensualités, <strong>sans frais et sans intérêts</strong>.
+                    Ton SaaS est livré sous {SITE.delai} dès ta commande : tu peux commencer à vendre
+                    avant même d&apos;avoir fini de le payer.
+                  </p>
+                  <ul>
+                    <li>Tu choisis le paiement en {enFois} fois directement sur la page de paiement</li>
+                    <li>Aucun frais caché : tu paies exactement le prix de l&apos;offre</li>
+                    <li>Disponible sur toutes les offres</li>
+                  </ul>
+                  <Link href="/commencer" className="btn btn--primary btn--lumiere">
+                    Commencer mon projet <span aria-hidden>→</span>
+                  </Link>
+                  <p className="en-fois__mention">Avec Klarna, sous réserve d&apos;acceptation par Klarna.</p>
+                </div>
+                {exempleEnFois && (
+                  <div className="en-fois__visuel">
+                    <p className="en-fois__exemple">
+                      Exemple : offre {exempleEnFois.nom} · <strong>{formatPrix(exempleEnFois.prix)}</strong>
+                    </p>
+                    <ol className="en-fois__echeances">
+                      {Array.from({ length: enFois }, (_, i) => (
+                        <li key={i}>
+                          <span className="en-fois__quand">{i === 0 ? "Aujourd'hui" : `Dans ${i * 30} jours`}</span>
+                          <strong className="en-fois__montant">{formatPrix(exempleEnFois.prix / enFois)}</strong>
+                          <span className="en-fois__barre" aria-hidden>
+                            <span style={{ width: `${((i + 1) / enFois) * 100}%` }} />
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="en-fois__total">
+                      <span>Frais</span>
+                      <strong>0 €</strong>
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* CHIFFRES CLÉS */}
         <section className="section-x section-x--bande">
           <div className="container chiffres">
             {[
               ["24 h", "délai de livraison"],
-              ["5", "questions pour cerner ton projet"],
+              enFois > 1 ? [`${enFois}×`, "payable sans frais"] : ["5", "questions pour cerner ton projet"],
               ["100 %", "paiement sécurisé Stripe"],
               ["14 j", "satisfait ou remboursé"],
             ].map(([valeur, label], i) => (
@@ -208,7 +262,10 @@ export default function LandingPage() {
         <section className="cta-final">
           <div className="container container--narrow">
             <h2 className="revele">Prêt à lancer ton SaaS ?</h2>
-            <p className="revele">2 minutes de questions, une recommandation sur mesure, une livraison sous {SITE.delai}.</p>
+            <p className="revele">
+              2 minutes de questions, une recommandation sur mesure, une livraison sous {SITE.delai}
+              {enFois > 1 ? ` — et payable en ${enFois}× sans frais.` : "."}
+            </p>
             <div className="revele">
               <Link href="/commencer" className="btn btn--primary btn--lumiere">
                 Commencer mon projet <span aria-hidden>→</span>
