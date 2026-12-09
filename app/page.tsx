@@ -9,8 +9,15 @@ const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
   const enFois = SITE.paiementEnFois;
-  // Exemple d'échéancier : la première offre dont le prix se divise exactement (ex. 600 € → 3 × 200 €)
-  const exempleEnFois = enFois > 1 ? OFFRES.find((o) => o.prix % (enFois * 100) === 0) : undefined;
+  // Exemple d'échéancier : la première offre dont le prix se divise exactement (ex. 600 € → 3 × 200 €),
+  // sinon l'offre la plus chère, avec des mensualités arrondies à l'euro (« ≈ 70 € »)
+  const exempleExact = enFois > 1 ? OFFRES.find((o) => o.prix % (enFois * 100) === 0) : undefined;
+  const exempleEnFois = enFois > 1 ? exempleExact ?? OFFRES[OFFRES.length - 1] : undefined;
+  const mensualite = exempleEnFois
+    ? exempleExact
+      ? formatPrix(exempleEnFois.prix / enFois)
+      : `≈ ${formatPrix(Math.round(exempleEnFois.prix / enFois / 100) * 100)}`
+    : "";
 
   const garanties = (
     <>
@@ -157,7 +164,7 @@ export default function LandingPage() {
                       {Array.from({ length: enFois }, (_, i) => (
                         <li key={i}>
                           <span className="en-fois__quand">{i === 0 ? "Aujourd'hui" : `Dans ${i * 30} jours`}</span>
-                          <strong className="en-fois__montant">{formatPrix(exempleEnFois.prix / enFois)}</strong>
+                          <strong className="en-fois__montant">{mensualite}</strong>
                           <span className="en-fois__barre" aria-hidden>
                             <span style={{ width: `${((i + 1) / enFois) * 100}%` }} />
                           </span>
@@ -168,6 +175,9 @@ export default function LandingPage() {
                       <span>Frais</span>
                       <strong>0 €</strong>
                     </p>
+                    {!exempleExact && (
+                      <p className="en-fois__arrondi">Montants arrondis : Klarna répartit les centimes entre les mensualités.</p>
+                    )}
                   </div>
                 )}
               </div>
