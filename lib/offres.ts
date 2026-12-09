@@ -42,7 +42,7 @@ export const OFFRES: Offre[] = [
   {
     id: "essentiel",
     nom: "Essentiel",
-    prix: 14900,
+    prix: 5999,
     description: "Pour présenter ton idée et récolter tes premiers inscrits.",
     fonctionnalites: [
       "Landing page de ton SaaS",
@@ -53,7 +53,7 @@ export const OFFRES: Offre[] = [
   {
     id: "pro",
     nom: "Pro",
-    prix: 34900,
+    prix: 11999,
     description: "Pour lancer ton SaaS avec tes premiers utilisateurs.",
     inclutPrecedente: "Tout l'Essentiel",
     fonctionnalites: [
@@ -66,7 +66,7 @@ export const OFFRES: Offre[] = [
   {
     id: "premium",
     nom: "Premium",
-    prix: 54900,
+    prix: 20999,
     description: "Pour un SaaS qui encaisse dès le premier jour.",
     inclutPrecedente: "Tout le Pro",
     vedette: {

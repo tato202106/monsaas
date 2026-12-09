@@ -9,7 +9,7 @@ const ICONES_SECURITE = ["🔒", "⇄", "◉", "◷"];
 
 export default function LandingPage() {
   const enFois = SITE.paiementEnFois;
-  // Exemple d'échéancier : la première offre dont le prix se divise exactement (ex. 549 € → 3 × 183 €)
+  // Exemple d'échéancier : la première offre dont le prix se divise exactement (ex. 600 € → 3 × 200 €)
   const exempleEnFois = enFois > 1 ? OFFRES.find((o) => o.prix % (enFois * 100) === 0) : undefined;
 
   const garanties = (

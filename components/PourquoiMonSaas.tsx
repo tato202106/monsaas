@@ -27,7 +27,7 @@ const TEXTES = {
 };
 
 const LIGNES = [
-  { critere: "Prix", monsaas: "De 149 € à 549 €, prix fixe", agence: "Souvent plusieurs milliers d'euros", seul: "Gratuit, mais beaucoup de ton temps" },
+  { critere: "Prix", monsaas: "De 59,99 € à 209,99 €, prix fixe", agence: "Souvent plusieurs milliers d'euros", seul: "Gratuit, mais beaucoup de ton temps" },
   { critere: "Délai", monsaas: "Livré sous 24 heures", agence: "Plusieurs semaines", seul: "Plusieurs mois" },
   { critere: "Compétences", monsaas: "Aucune, on fait tout", agence: "Aucune", seul: "Code, design, serveur, paiement" },
   { critere: "Paiement Stripe", monsaas: "Installé et branché (Premium)", agence: "En supplément, sur devis", seul: "À configurer toi-même" },
